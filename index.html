@@ -4,225 +4,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Janjua Shopper Bags - Order Form</title>
+<title>Janjua Digital Mart - Order</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
   font-family:Arial,sans-serif;
-  background:#f1f5f9;
+  background:#f3f5f7;
+  margin:0;
+  padding:15px;
   color:#222;
 }
-header{
-  background:#075e35;
-  color:white;
-  padding:20px;
-  text-align:center;
-}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0}
 .container{
-  max-width:750px;
-  margin:20px auto;
-  padding:15px;
-}
-.card{
+  max-width:650px;
+  margin:auto;
   background:white;
-  padding:20px;
+  padding:18px;
   border-radius:12px;
-  box-shadow:0 3px 12px #0001;
-  margin-bottom:20px;
+  box-shadow:0 2px 12px #0001;
 }
-h2{color:#075e35;text-align:center}
-label{
-  display:block;
-  margin-top:14px;
-  font-weight:bold;
-}
-input,textarea{
+h2{text-align:center;color:#075b43;margin-top:5px}
+h3{color:#075b43;border-bottom:1px solid #ddd;padding-bottom:8px}
+input,textarea,button{
   width:100%;
   padding:12px;
-  margin-top:6px;
+  margin:6px 0;
   border:1px solid #ccc;
   border-radius:7px;
   font-size:16px;
 }
-.size-row{
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:8px;
-  align-items:center;
-  margin-top:10px;
-  padding:10px;
-  background:#f8fafc;
-  border-radius:8px;
+textarea{min-height:75px}
+.item{
+  border:1px solid #ddd;
+  border-radius:9px;
+  padding:12px;
+  margin:10px 0;
+  background:#fafafa;
 }
-.size-row strong{font-size:15px}
-.size-row input{margin:0;text-align:center}
-.rate{color:#075e35;font-weight:bold;text-align:center}
-.total-box{
-  background:#e6f7ed;
-  padding:15px;
-  border-radius:10px;
-  margin-top:18px;
-  text-align:center;
+.item-title{font-weight:bold;font-size:17px}
+.item-info{color:#555;font-size:14px;margin:6px 0}
+.item input{max-width:130px}
+.total{
+  background:#e8f5ee;
+  padding:14px;
+  border-radius:8px;
   font-size:20px;
   font-weight:bold;
+  text-align:center;
+  margin-top:15px;
 }
 button{
+  background:#08734f;
+  color:white;
   border:0;
-  border-radius:8px;
-  padding:14px;
-  font-size:17px;
   cursor:pointer;
-  width:100%;
-  margin-top:15px;
+  font-weight:bold;
 }
-.order-btn{background:#075e35;color:white}
-.print-btn{background:#333;color:white}
-#receiptBox{display:none}
-.receipt{
-  border:2px solid #075e35;
+button:disabled{background:#999}
+.secondary{background:#1769aa}
+#receipt{
+  display:none;
+  background:white;
   padding:15px;
-  border-radius:10px;
-}
-.receipt h2{margin-top:0}
-.receipt table{
-  width:100%;
-  border-collapse:collapse;
   margin-top:15px;
+  border:1px dashed #777;
 }
-.receipt th,.receipt td{
-  border:1px solid #aaa;
-  padding:8px;
-  text-align:center;
+.receipt-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #ddd;
+  padding:8px 0;
 }
-.receipt th{background:#e6f7ed}
-@media print{
-  body{background:white}
-  header,.order-card,.print-btn{display:none!important}
-  .container{margin:0;padding:0}
-  #receiptBox{display:block!important}
-  .card{box-shadow:none}
-}
+.small{font-size:13px;color:#555}
 </style>
 </head>
 
 <body>
-
-<header>
-  <h1>JANJUA DIGITAL MARKETING</h1>
-  <p>Shopper Bags - آن لائن آرڈر فارم</p>
-</header>
-
 <div class="container">
 
-<div class="card order-card">
-<h2>شاپر بیگ آرڈر فارم</h2>
+<h2>JANJUA DIGITAL MART</h2>
+<p style="text-align:center">Your Online Shopping Destination</p>
 
-<label>کسٹمر کا نام</label>
-<input id="customerName" type="text" placeholder="اپنا نام لکھیں" required>
+<h3>کسٹمر کی معلومات</h3>
 
-<label>موبائل / WhatsApp نمبر</label>
-<input id="mobile" type="tel" placeholder="03XXXXXXXXX" required>
+<input id="customerName" placeholder="کسٹمر کا نام" required>
+<input id="mobile" placeholder="موبائل / واٹس ایپ نمبر" required>
+<textarea id="address" placeholder="مکمل پتہ" required></textarea>
+<textarea id="details" placeholder="مزید ہدایات (اگر کوئی ہوں)"></textarea>
 
-<label>مکمل ڈیلیوری ایڈریس</label>
-<textarea id="address" rows="3" placeholder="اپنا مکمل پتہ لکھیں" required></textarea>
-
-<h2>سائز اور تعداد منتخب کریں</h2>
-
-<div class="size-row">
-  <strong>سائز</strong>
-  <strong>فی بیگ ریٹ</strong>
-  <strong>تعداد</strong>
+<h3>شاپر کے سائز اور ریٹ</h3>
+<div id="fixedItems">
+  <p>ریٹ لوڈ ہو رہے ہیں...</p>
 </div>
 
-<div class="size-row">
-  <strong>Small</strong>
-  <div class="rate" id="rateSmall">لوڈ ہو رہا ہے</div>
-  <input id="qtySmall" type="number" min="0" value="0">
+<h3>اضافی آئٹمز</h3>
+<div id="extraItems">
+  <p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p>
 </div>
 
-<div class="size-row">
-  <strong>Medium</strong>
-  <div class="rate" id="rateMedium">لوڈ ہو رہا ہے</div>
-  <input id="qtyMedium" type="number" min="0" value="0">
+<div class="total">
+کل رقم: Rs. <span id="grandTotal">0</span>
 </div>
 
-<div class="size-row">
-  <strong>Large</strong>
-  <div class="rate" id="rateLarge">لوڈ ہو رہا ہے</div>
-  <input id="qtyLarge" type="number" min="0" value="0">
-</div>
+<button id="orderBtn" onclick="placeOrder()">آرڈر جمع کروائیں</button>
 
-<div class="size-row">
-  <strong>Extra Large</strong>
-  <div class="rate" id="rateExtraLarge">لوڈ ہو رہا ہے</div>
-  <input id="qtyExtraLarge" type="number" min="0" value="0">
-</div>
-
-<label>اضافی تفصیلات</label>
-<textarea id="details" rows="3" placeholder="اگر کوئی خاص ہدایت ہو تو لکھیں"></textarea>
-
-<div class="total-box">
-  کل تعداد: <span id="totalQuantity">0</span> بیگ
-  <br><br>
-  کل بل: Rs. <span id="grandTotal">0.00</span>
-</div>
-
-<button class="order-btn" id="orderBtn" onclick="sendOrder()">
-  آرڈر جمع کریں
-</button>
-
-<p id="message" style="text-align:center;color:#075e35"></p>
-</div>
-
-<div class="card" id="receiptBox">
-<div class="receipt">
-<h2>JANJUA TRADERS</h2>
-<p style="text-align:center">Shopper Bags - آرڈر رسید</p>
-
-<p><b>آرڈر نمبر:</b> <span id="receiptOrderId"></span></p>
-<p><b>تاریخ:</b> <span id="receiptDate"></span></p>
-<p><b>کسٹمر:</b> <span id="receiptCustomer"></span></p>
-<p><b>موبائل:</b> <span id="receiptMobile"></span></p>
-<p><b>پتہ:</b> <span id="receiptAddress"></span></p>
-
-<table>
-<thead>
-<tr>
-<th>سائز</th>
-<th>ریٹ</th>
-<th>تعداد</th>
-<th>رقم</th>
-</tr>
-</thead>
-<tbody id="receiptItems"></tbody>
-</table>
-
-<h3 style="text-align:center">
-کل تعداد: <span id="receiptQuantity"></span>
-</h3>
-
-<h2 style="text-align:center">
-مجموعی بل: Rs. <span id="receiptTotal"></span>
-</h2>
-
-<p><b>تفصیلات:</b> <span id="receiptDetails"></span></p>
-<p><b>آرڈر اسٹیٹس:</b> Pending</p>
-
-<p style="text-align:center">
-آپ کا آرڈر جنجوعہ ٹریڈرز کے ذریعے پروسیس کیا جائے گا۔
-</p>
-</div>
-
-<button class="print-btn" onclick="printReceipt()">رسید پرنٹ / PDF محفوظ کریں</button>
+<div id="receipt">
+  <h2>JANJUA DIGITAL MART</h2>
+  <h3>آرڈر رسید</h3>
+  <p><b>آرڈر نمبر:</b> <span id="rOrderId"></span></p>
+  <p><b>نام:</b> <span id="rName"></span></p>
+  <p><b>موبائل:</b> <span id="rMobile"></span></p>
+  <p><b>پتہ:</b> <span id="rAddress"></span></p>
+  <hr>
+  <div id="receiptItems"></div>
+  <div class="total">کل رقم: Rs. <span id="rTotal"></span></div>
+  <p class="small">آپ کا آرڈر JANJUA DIGITAL MART کے ذریعے پراسیس کیا جائے گا۔</p>
+  <p class="small">آرڈر کی تصدیق اور مزید معلومات کے لیے ہم آپ سے رابطہ کریں گے۔</p>
+  <button class="secondary" onclick="window.print()">رسید پرنٹ / PDF</button>
+  <button onclick="sendWhatsApp()">واٹس ایپ پر آرڈر بھیجیں</button>
 </div>
 
 </div>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
 
@@ -240,67 +144,167 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-const whatsappNumber = "923021725639";
+const WHATSAPP_NUMBER = "923021725639";
 
-const sizes = [
-  {name:"Small", id:"small", qtyId:"qtySmall", rateId:"rateSmall"},
-  {name:"Medium", id:"medium", qtyId:"qtyMedium", rateId:"rateMedium"},
-  {name:"Large", id:"large", qtyId:"qtyLarge", rateId:"rateLarge"},
-  {name:"Extra Large", id:"extraLarge", qtyId:"qtyExtraLarge", rateId:"rateExtraLarge"}
+const fixedSizes = [
+  {id:"small",name:"پاؤ کلو شاپر",size:"7×9 انچ"},
+  {id:"medium",name:"آدھا کلو شاپر",size:"8×11 انچ"},
+  {id:"large",name:"ایک کلو شاپر",size:"10×13 انچ"},
+  {id:"extraLarge",name:"دو کلو شاپر",size:"12×15 انچ"}
 ];
 
-let rates = {
-  small:0,
-  medium:0,
-  large:0,
-  extraLarge:0
-};
+let fixedRates = {};
+let extraCatalog = [];
+let currentOrder = null;
 
-function money(value){
-  return Number(value || 0).toFixed(2);
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(c){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[c];
+  });
 }
 
-async function loadRates(){
-  for(const size of sizes){
-    try{
-      const doc = await db.collection("shopperBagRates")
-        .doc(size.id).get();
+function money(value){
+  return Math.round(Number(value)||0);
+}
 
+async function loadFixedRates(){
+  const box = document.getElementById("fixedItems");
+  box.innerHTML = "";
+
+  for(const item of fixedSizes){
+    let rate = 0;
+
+    try{
+      const doc = await db.collection("shopperBagRates").doc(item.id).get();
       if(doc.exists){
-        rates[size.id] = Number(doc.data().price || 0);
-        document.getElementById(size.rateId).innerText =
-          "Rs. " + money(rates[size.id]);
-      }else{
-        document.getElementById(size.rateId).innerText =
-          "ریٹ دستیاب نہیں";
+        const data = doc.data();
+        rate = money(data.price ?? data.rate ?? data.amount ?? 0);
       }
     }catch(error){
-      console.error(error);
-      document.getElementById(size.rateId).innerText =
-        "ریٹ لوڈ نہیں ہوا";
+      console.error("Rate loading error:",error);
     }
+
+    fixedRates[item.id] = rate;
+
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `
+      <div class="item-title">${safeText(item.name)}</div>
+      <div class="item-info">سائز: ${safeText(item.size)}</div>
+      <div class="item-info">فی عدد ریٹ: Rs. ${rate}</div>
+      <label>تعداد:</label>
+      <input type="number" min="0" step="1" value="0"
+        id="qty_${item.id}" oninput="calculateTotal()">
+    `;
+    box.appendChild(div);
   }
+
   calculateTotal();
 }
 
-function getItems(){
-  let items = [];
+async function loadExtraItems(){
+  const box = document.getElementById("extraItems");
+  box.innerHTML = "<p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p>";
 
-  sizes.forEach(size=>{
-    const quantity = Math.max(
-      0,
-      Number(document.getElementById(size.qtyId).value || 0)
-    );
+  try{
+    const snapshot = await db.collection("shopperBagItems").get();
 
-    const price = Number(rates[size.id] || 0);
+    extraCatalog = [];
 
-    if(quantity > 0){
+    snapshot.forEach(doc=>{
+      const data = doc.data();
+
+      if(data.active === false) return;
+
+      extraCatalog.push({
+        id:doc.id,
+        name:data.name || "اضافی آئٹم",
+        size:data.size || data.description || "",
+        price:money(data.price ?? data.rate ?? 0),
+        unit:data.unit || "عدد"
+      });
+    });
+
+    extraCatalog.sort((a,b)=>a.name.localeCompare(b.name));
+
+    box.innerHTML = "";
+
+    if(extraCatalog.length === 0){
+      box.innerHTML = "<p>فی الحال کوئی اضافی آئٹم موجود نہیں۔</p>";
+      calculateTotal();
+      return;
+    }
+
+    extraCatalog.forEach(item=>{
+      const div = document.createElement("div");
+      div.className = "item";
+
+      div.innerHTML = `
+        <div class="item-title">${safeText(item.name)}</div>
+        <div class="item-info">تفصیل / سائز: ${safeText(item.size || "درج نہیں")}</div>
+        <div class="item-info">فی ${safeText(item.unit)} ریٹ: Rs. ${item.price}</div>
+        <label>تعداد (${safeText(item.unit)}):</label>
+        <input type="number" min="0" step="1" value="0"
+          id="extra_${safeText(item.id)}" oninput="calculateTotal()">
+      `;
+
+      box.appendChild(div);
+    });
+
+    calculateTotal();
+
+  }catch(error){
+    console.error(error);
+    box.innerHTML = "<p style='color:red'>اضافی آئٹمز لوڈ نہیں ہو سکے۔</p>";
+  }
+}
+
+function getSelectedItems(){
+  const items = [];
+
+  fixedSizes.forEach(item=>{
+    const qty = money(document.getElementById("qty_"+item.id)?.value);
+    const price = money(fixedRates[item.id]);
+
+    if(qty > 0){
       items.push({
-        size: size.name,
-        sizeId: size.id,
-        price: price,
-        quantity: quantity,
-        subtotal: price * quantity
+        itemType:"fixed",
+        sizeId:item.id,
+        itemId:item.id,
+        size:item.name+" ("+item.size+")",
+        name:item.name,
+        description:item.size,
+        unit:"عدد",
+        price:price,
+        quantity:qty,
+        subtotal:price*qty
+      });
+    }
+  });
+
+  extraCatalog.forEach(item=>{
+    const input = document.getElementById("extra_"+item.id);
+    if(!input) return;
+
+    const qty = money(input.value);
+
+    if(qty > 0){
+      items.push({
+        itemType:"extra",
+        itemId:item.id,
+        size:item.name,
+        name:item.name,
+        description:item.size,
+        unit:item.unit,
+        price:item.price,
+        quantity:qty,
+        subtotal:item.price*qty
       });
     }
   });
@@ -309,198 +313,153 @@ function getItems(){
 }
 
 function calculateTotal(){
-  const items = getItems();
-
-  const totalQuantity = items.reduce(
-    (sum,item)=>sum + item.quantity,0
-  );
-
-  const total = items.reduce(
-    (sum,item)=>sum + item.subtotal,0
-  );
-
-  document.getElementById("totalQuantity").innerText =
-    totalQuantity;
-
-  document.getElementById("grandTotal").innerText =
-    money(total);
-
-  return {items,totalQuantity,total};
+  const items = getSelectedItems();
+  const total = items.reduce((sum,item)=>sum+item.subtotal,0);
+  document.getElementById("grandTotal").textContent = total;
+  return total;
 }
 
-sizes.forEach(size=>{
-  document.getElementById(size.qtyId)
-    .addEventListener("input",calculateTotal);
-});
-
-function generateOrderId(){
-  const date = new Date();
-  const datePart =
-    date.getFullYear() +
-    String(date.getMonth()+1).padStart(2,"0") +
-    String(date.getDate()).padStart(2,"0");
-
-  const timePart =
-    String(date.getHours()).padStart(2,"0") +
-    String(date.getMinutes()).padStart(2,"0") +
-    String(date.getSeconds()).padStart(2,"0");
-
-  return "JT-" + datePart + "-" + timePart + "-" +
-    Math.floor(1000 + Math.random()*9000);
+function makeOrderId(){
+  const now = new Date();
+  const date = now.getFullYear()+
+    String(now.getMonth()+1).padStart(2,"0")+
+    String(now.getDate()).padStart(2,"0");
+  const time = String(now.getHours()).padStart(2,"0")+
+    String(now.getMinutes()).padStart(2,"0")+
+    String(now.getSeconds()).padStart(2,"0");
+  return "JDM-"+date+"-"+time+"-"+Math.floor(1000+Math.random()*9000);
 }
 
-async function sendOrder(){
+async function placeOrder(){
+  const btn = document.getElementById("orderBtn");
 
-  const customer = document.getElementById("customerName").value.trim();
+  const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("mobile").value.trim();
   const address = document.getElementById("address").value.trim();
   const details = document.getElementById("details").value.trim();
 
-  const result = calculateTotal();
-
-  if(!customer || !mobile || !address){
-    alert("براہ کرم نام، موبائل نمبر اور پتہ مکمل کریں۔");
+  if(!name || !mobile || !address){
+    alert("براہ کرم نام، موبائل نمبر اور مکمل پتہ درج کریں۔");
     return;
   }
 
-  if(result.items.length === 0){
-    alert("براہ کرم کم از کم ایک سائز کی تعداد درج کریں۔");
+  const items = getSelectedItems();
+
+  if(items.length === 0){
+    alert("براہ کرم کم از کم ایک آئٹم کی تعداد منتخب کریں۔");
     return;
   }
 
-  if(result.items.some(item=>item.price <= 0)){
-    alert("کسی منتخب سائز کا ریٹ دستیاب نہیں۔ ایڈمن سے رابطہ کریں۔");
-    return;
-  }
+  const total = items.reduce((sum,item)=>sum+item.subtotal,0);
+  const orderId = makeOrderId();
 
-  const button = document.getElementById("orderBtn");
-  button.disabled = true;
-  button.innerText = "آرڈر محفوظ ہو رہا ہے...";
-  document.getElementById("message").innerText = "";
-
-  const orderId = generateOrderId();
-  const date = new Date();
-
-  const order = {
-    orderId: orderId,
-    customerName: customer,
-    mobile: mobile,
-    address: address,
-    details: details,
-
-    product: "Polyethene Shopper Bag",
-
-    // Multiple sizes in one order
-    items: result.items,
-
-    // Compatibility fields for older admin code
-    size: result.items.map(item=>item.size).join(", "),
-    price: 0,
-    quantity: result.totalQuantity,
-
-    total: result.total,
-    status: "Pending",
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
+  btn.disabled = true;
+  btn.textContent = "آرڈر جمع ہو رہا ہے...";
 
   try{
-    await db.collection("orders").doc(orderId).set(order);
+    const orderData = {
+      orderId:orderId,
+      customerName:name,
+      mobile:mobile,
+      address:address,
+      details:details,
+      product:"Janjua Digital Mart Order",
+      items:items,
+      size:items.map(i=>i.size).join(", "),
+      price:0,
+      quantity:items.reduce((sum,i)=>sum+i.quantity,0),
+      total:total,
+      status:"Pending",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
 
-    showReceipt(order,date);
+    await db.collection("orders").doc(orderId).set(orderData);
 
-    let itemMessage = result.items.map(item=>{
-      return item.size +
-        " | Rate: Rs. " + money(item.price) +
-        " | Qty: " + item.quantity +
-        " | Amount: Rs. " + money(item.subtotal);
-    }).join("\n");
+    currentOrder = orderData;
 
-    const whatsappMessage =
-      "JANJUA TRADERS - NEW ORDER\n\n" +
-      "Order ID: " + orderId + "\n" +
-      "Customer: " + customer + "\n" +
-      "Mobile: " + mobile + "\n" +
-      "Address: " + address + "\n\n" +
-      "ORDER ITEMS:\n" + itemMessage + "\n\n" +
-      "Total Quantity: " + result.totalQuantity + "\n" +
-      "Grand Total: Rs. " + money(result.total) + "\n\n" +
-      "Details: " + details + "\n" +
-      "Status: Pending";
+    showReceipt(orderData);
 
-    document.getElementById("message").innerText =
-      "آپ کا آرڈر کامیابی سے محفوظ ہو گیا ہے۔ آرڈر نمبر: " + orderId;
+    document.getElementById("receipt").style.display = "block";
+    document.getElementById("receipt").scrollIntoView({behavior:"smooth"});
 
-    const whatsappUrl =
-      "https://wa.me/" + whatsappNumber +
-      "?text=" + encodeURIComponent(whatsappMessage);
-
-    window.open(whatsappUrl,"_blank");
+    alert("آپ کا آرڈر کامیابی سے جمع ہو گیا ہے۔");
 
   }catch(error){
     console.error(error);
-    alert("آرڈر محفوظ نہیں ہوا۔ براہ کرم دوبارہ کوشش کریں۔");
+    alert("آرڈر جمع نہیں ہو سکا۔ انٹرنیٹ یا Firebase Rules چیک کریں۔");
   }finally{
-    button.disabled = false;
-    button.innerText = "آرڈر جمع کریں";
+    btn.disabled = false;
+    btn.textContent = "آرڈر جمع کروائیں";
   }
 }
 
-function showReceipt(order,date){
+function showReceipt(order){
+  document.getElementById("rOrderId").textContent = order.orderId;
+  document.getElementById("rName").textContent = order.customerName;
+  document.getElementById("rMobile").textContent = order.mobile;
+  document.getElementById("rAddress").textContent = order.address;
+  document.getElementById("rTotal").textContent = order.total;
 
-  document.getElementById("receiptBox").style.display = "block";
-
-  document.getElementById("receiptOrderId").innerText =
-    order.orderId;
-
-  document.getElementById("receiptDate").innerText =
-    date.toLocaleString();
-
-  document.getElementById("receiptCustomer").innerText =
-    order.customerName;
-
-  document.getElementById("receiptMobile").innerText =
-    order.mobile;
-
-  document.getElementById("receiptAddress").innerText =
-    order.address;
-
-  document.getElementById("receiptQuantity").innerText =
-    order.quantity;
-
-  document.getElementById("receiptTotal").innerText =
-    money(order.total);
-
-  document.getElementById("receiptDetails").innerText =
-    order.details || "کوئی اضافی تفصیل نہیں";
-
-  const tbody = document.getElementById("receiptItems");
-  tbody.innerHTML = "";
+  const box = document.getElementById("receiptItems");
+  box.innerHTML = "";
 
   order.items.forEach(item=>{
-    const row = document.createElement("tr");
+    const row = document.createElement("div");
+    row.className = "receipt-row";
 
-    [item.size,
-     "Rs. " + money(item.price),
-     item.quantity,
-     "Rs. " + money(item.subtotal)
-    ].forEach(value=>{
-      const cell = document.createElement("td");
-      cell.innerText = value;
-      row.appendChild(cell);
-    });
+    const left = document.createElement("div");
+    left.textContent =
+      item.size+" | "+item.quantity+" "+(item.unit || "عدد");
 
-    tbody.appendChild(row);
+    const right = document.createElement("div");
+    right.textContent = "Rs. "+item.subtotal;
+
+    row.appendChild(left);
+    row.appendChild(right);
+    box.appendChild(row);
+  });
+}
+
+function sendWhatsApp(){
+  if(!currentOrder){
+    alert("پہلے آرڈر جمع کروائیں۔");
+    return;
+  }
+
+  const order = currentOrder;
+
+  let message =
+    "JANJUA DIGITAL MART\n"+
+    "آرڈر نمبر: "+order.orderId+"\n"+
+    "نام: "+order.customerName+"\n"+
+    "موبائل: "+order.mobile+"\n"+
+    "پتہ: "+order.address+"\n\n"+
+    "آرڈر کی تفصیل:\n";
+
+  order.items.forEach((item,index)=>{
+    message +=
+      (index+1)+". "+item.size+
+      "\nتعداد: "+item.quantity+" "+(item.unit || "عدد")+
+      "\nریٹ: Rs. "+item.price+
+      "\nرقم: Rs. "+item.subtotal+"\n\n";
   });
 
-  document.getElementById("receiptBox")
-    .scrollIntoView({behavior:"smooth"});
+  message += "کل رقم: Rs. "+order.total+"\n";
+
+  if(order.details){
+    message += "اضافی ہدایات: "+order.details+"\n";
+  }
+
+  message += "\nبراہ کرم میرے آرڈر کی تصدیق کریں۔";
+
+  const url = "https://wa.me/"+WHATSAPP_NUMBER+
+    "?text="+encodeURIComponent(message);
+
+  window.open(url,"_blank");
 }
 
-function printReceipt(){
-  window.print();
-}
-
-loadRates();
+loadFixedRates();
+loadExtraItems();
 </script>
 
 </body>

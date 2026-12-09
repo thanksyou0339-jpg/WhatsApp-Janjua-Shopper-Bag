@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janjua Shopper Bags Admin</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 18px;
+}
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0002;
+}
+h2 { text-align:center; color:#07569b; }
+input {
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  box-sizing:border-box;
+  font-size:16px;
+}
+button {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:8px;
+  background:#0878c9;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+.logout { background:#dc2626; }
+.rate {
+  border:1px solid #ddd;
+  padding:12px;
+  margin-top:14px;
+  border-radius:10px;
+}
+.hidden { display:none; }
+#message {
+  text-align:center;
+  margin-top:15px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Janjua Digital Marketing</h2>
+<p style="text-align:center">Shopper Bags Admin Panel</p>
+
+<div id="loginBox">
+<h3>Admin Login</h3>
+
+<input id="email" type="email"
+placeholder="Admin Email">
+
+<input id="password" type="password"
+placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<div id="adminBox" class="hidden">
+
+<h3>شاپر بیگ کے ریٹس تبدیل کریں</h3>
+
+<div id="rates"></div>
+
+<button onclick="saveRates()">Save All Prices</button>
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",
+  authDomain: "janjua-traders.firebaseapp.com",
+  projectId: "janjua-traders",
+  storageBucket: "janjua-traders.firebasestorage.app",
+  messagingSenderId: "154904774188",
+  appId: "1:154904774188:web:1830f9d533e77dae6a7389",
+  measurementId: "G-LVDVMSPDBL"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const adminEmail = "thanksyou0339@gmail.com";
+
+const sizes = [
+  {id:"small", name:"Small"},
+  {id:"medium", name:"Medium"},
+  {id:"large", name:"Large"},
+  {id:"extraLarge", name:"Extra Large"}
+];
+
+function showMessage(message) {
+  document.getElementById("message").innerText = message;
+}
+
+function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(email.toLowerCase() !== adminEmail) {
+    showMessage("صرف Admin لاگ اِن کر سکتا ہے۔");
+    return;
+  }
+
+  auth.signInWithEmailAndPassword(email, password)
+    .catch(error => showMessage(error.message));
+}
+
+auth.onAuthStateChanged(async user => {
+
+  if(user && user.email.toLowerCase() === adminEmail) {
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("adminBox").classList.remove("hidden");
+
+    await loadRates();
+
+  } else {
+
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("adminBox").classList.add("hidden");
+
+  }
+
+});
+
+async function loadRates() {
+
+  const area = document.getElementById("rates");
+  area.innerHTML = "";
+
+  for(const item of sizes) {
+
+    try {
+
+      const doc = await db.collection("shopperBagRates")
+        .doc(item.id).get();
+
+      const price = doc.exists ? doc.data().price : 0;
+
+      area.innerHTML += `
+        <div class="rate">
+          <b>${item.name}</b>
+          <input type="number" min="0" step="0.01"
+            id="price_${item.id}"
+            value="${Number(price) || 0}"
+            placeholder="قیمت روپے میں">
+          <small>فی بیگ قیمت (روپے)</small>
+        </div>
+      `;
+
+    } catch(error) {
+      showMessage("ریٹس لوڈ نہیں ہوئے: " + error.message);
+      return;
+    }
+  }
+
+}
+
+async function saveRates() {
+
+  if(!auth.currentUser ||
+     auth.currentUser.email.toLowerCase() !== adminEmail) {
+    showMessage("Admin Login ضروری ہے۔");
+    return;
+  }
+
+  try {
+
+    for(const item of sizes) {
+
+      const price = Number(
+        document.getElementById("price_" + item.id).value
+      );
+
+      if(!Number.isFinite(price) || price < 0) {
+        showMessage("براہ کرم درست قیمت درج کریں۔");
+        return;
+      }
+
+      await db.collection("shopperBagRates")
+        .doc(item.id).set({
+          size: item.name,
+          price: price,
+          unit: "per piece",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, {merge:true});
+
+    }
+
+    showMessage("تمام قیمتیں کامیابی سے محفوظ ہو گئیں!");
+
+  } catch(error) {
+
+    showMessage("قیمت محفوظ نہیں ہوئی: " + error.message);
+
+  }
+
+}
+
+function logout() {
+  auth.signOut();
+  showMessage("آپ Logout ہو گئے ہیں۔");
+}
+
+</script>
+</body>
+</html>

@@ -75,6 +75,10 @@ button:disabled {
   background: #059669;
 }
 
+.whatsapp {
+  background: #16a34a;
+}
+
 .hidden {
   display: none;
 }
@@ -110,6 +114,7 @@ button:disabled {
   background: #f1f5f9;
   padding: 10px;
   border-radius: 8px;
+  margin-top: 12px;
 }
 
 #message {
@@ -123,7 +128,6 @@ button:disabled {
   text-align: center;
   margin: 12px 0;
 }
-
 </style>
 </head>
 
@@ -560,6 +564,13 @@ async function loadOrders() {
               اسٹیٹس محفوظ کریں
             </button>
 
+            <button
+              class="whatsapp"
+              onclick="sendOrderWhatsApp('${doc.id}')"
+            >
+              WhatsApp پر کنفرمیشن بھیجیں
+            </button>
+
           </div>
 
         </div>
@@ -572,6 +583,89 @@ async function loadOrders() {
 
     statusMessage.innerText =
       "آرڈرز لوڈ نہیں ہوئے: " + error.message;
+
+  }
+
+}
+
+// SEND ORDER CONFIRMATION ON WHATSAPP
+
+async function sendOrderWhatsApp(documentId) {
+
+  if(!auth.currentUser ||
+     auth.currentUser.email.toLowerCase() !== adminEmail) {
+
+    alert("Admin Login ضروری ہے۔");
+
+    return;
+
+  }
+
+  try {
+
+    const doc = await db.collection("orders")
+      .doc(documentId)
+      .get();
+
+    if(!doc.exists) {
+
+      alert("آرڈر موجود نہیں ہے۔");
+
+      return;
+
+    }
+
+    const order = doc.data();
+
+    const select = document.getElementById("status_" + documentId);
+
+    const status = select ? select.value : (order.status || "Pending");
+
+    let phone = String(order.mobile || "")
+      .replace(/\D/g, "");
+
+    if(phone.startsWith("0")) {
+
+      phone = "92" + phone.substring(1);
+
+    }
+
+    if(!phone.startsWith("92") || phone.length < 12) {
+
+      alert("کسٹمر کا پاکستانی موبائل نمبر درست نہیں ہے۔");
+
+      return;
+
+    }
+
+    const message =
+`السلام علیکم ${order.customerName || "محترم کسٹمر"}!
+
+Janjua Digital Marketing کی طرف سے آپ کے آرڈر کی معلومات:
+
+آرڈر نمبر: ${order.orderId || documentId}
+پروڈکٹ: ${order.product || "Shopper Bags"}
+سائز: ${order.size || ""}
+مقدار: ${order.quantity || 0}
+فی بیگ قیمت: Rs. ${order.price || 0}
+کل رقم: Rs. ${order.total || 0}
+آرڈر اسٹیٹس: ${status}
+
+آپ کا آرڈر موصول ہو گیا ہے۔
+مزید معلومات کے لیے ہم سے رابطہ کریں۔
+
+شکریہ!
+Janjua Digital Marketing`;
+
+    const url =
+      "https://wa.me/" + phone +
+      "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+
+  } catch(error) {
+
+    alert("WhatsApp میسج تیار نہیں ہوا: " + error.message);
 
   }
 

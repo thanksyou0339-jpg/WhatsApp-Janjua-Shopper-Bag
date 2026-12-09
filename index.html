@@ -4,210 +4,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Janjua Digital Marketing - Shopper Bags</title>
+<title>Janjua Shopper Bags - Order Form</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #222;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#222;
 }
-
-header {
-  background: linear-gradient(135deg, #063b75, #0878c9);
-  color: white;
-  text-align: center;
-  padding: 25px 12px;
+header{
+  background:#075e35;
+  color:white;
+  padding:20px;
+  text-align:center;
 }
-
-header h1 { font-size: 25px; margin: 5px; }
-header p { margin: 8px; font-size: 16px; }
-
-.container {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 12px;
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+.container{
+  max-width:750px;
+  margin:20px auto;
+  padding:15px;
 }
-
-.card {
-  background: white;
-  padding: 18px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #0001;
+  margin-bottom:20px;
 }
-
-.product-image {
-  width: 100%;
-  border-radius: 12px;
-  margin-bottom: 15px;
+h2{color:#075e35;text-align:center}
+label{
+  display:block;
+  margin-top:14px;
+  font-weight:bold;
 }
-
-h2 {
-  color: #07569b;
-  text-align: center;
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  font-size:16px;
 }
-
-label {
-  display: block;
-  margin-top: 14px;
-  font-weight: bold;
+.size-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  align-items:center;
+  margin-top:10px;
+  padding:10px;
+  background:#f8fafc;
+  border-radius:8px;
 }
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
+.size-row strong{font-size:15px}
+.size-row input{margin:0;text-align:center}
+.rate{color:#075e35;font-weight:bold;text-align:center}
+.total-box{
+  background:#e6f7ed;
+  padding:15px;
+  border-radius:10px;
+  margin-top:18px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
 }
-
-input[readonly] {
-  background: #f1f5f9;
-  color: #07569b;
-  font-weight: bold;
+button{
+  border:0;
+  border-radius:8px;
+  padding:14px;
+  font-size:17px;
+  cursor:pointer;
+  width:100%;
+  margin-top:15px;
 }
-
-.total {
-  background: #e0f2fe;
-  padding: 15px;
-  margin-top: 18px;
-  border-radius: 10px;
-  text-align: center;
-  font-size: 20px;
-  font-weight: bold;
-  color: #07569b;
+.order-btn{background:#075e35;color:white}
+.print-btn{background:#333;color:white}
+#receiptBox{display:none}
+.receipt{
+  border:2px solid #075e35;
+  padding:15px;
+  border-radius:10px;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 10px;
-  margin-top: 18px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
+.receipt h2{margin-top:0}
+.receipt table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
 }
-
-.order-btn {
-  background: #16a34a;
-  color: white;
+.receipt th,.receipt td{
+  border:1px solid #aaa;
+  padding:8px;
+  text-align:center;
 }
-
-.order-btn:disabled {
-  background: #999;
-  cursor: not-allowed;
-}
-
-.print-btn {
-  background: #07569b;
-  color: white;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #666;
-}
-
-#priceStatus, #orderStatus {
-  font-size: 14px;
-  margin-top: 8px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* CUSTOMER RECEIPT */
-
-.receipt {
-  background: white;
-  border: 2px solid #07569b;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-}
-
-.receipt-header {
-  text-align: center;
-  border-bottom: 2px solid #07569b;
-  padding-bottom: 12px;
-}
-
-.receipt-header h2 {
-  margin: 5px 0;
-}
-
-.receipt-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid #ddd;
-  padding: 10px 0;
-  overflow-wrap: anywhere;
-}
-
-.receipt-row span:last-child {
-  font-weight: bold;
-  text-align: left;
-}
-
-.receipt-total {
-  background: #e0f2fe;
-  padding: 14px;
-  margin-top: 15px;
-  border-radius: 8px;
-  text-align: center;
-  font-size: 21px;
-  font-weight: bold;
-  color: #07569b;
-}
-
-.receipt-note {
-  text-align: center;
-  margin-top: 18px;
-  line-height: 1.7;
-}
-
-@media print {
-
-  body * {
-    visibility: hidden;
-  }
-
-  #receiptBox,
-  #receiptBox * {
-    visibility: visible;
-  }
-
-  #receiptBox {
-    display: block !important;
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    margin: 0;
-    padding: 10px;
-    border: none;
-    box-shadow: none;
-  }
-
-  .print-btn {
-    display: none !important;
-  }
-
-  body {
-    background: white;
-  }
+.receipt th{background:#e6f7ed}
+@media print{
+  body{background:white}
+  header,.order-card,.print-btn{display:none!important}
+  .container{margin:0;padding:0}
+  #receiptBox{display:block!important}
+  .card{box-shadow:none}
 }
 </style>
 </head>
@@ -215,186 +112,121 @@ footer {
 <body>
 
 <header>
-  <h1>جنجوعہ ڈیجیٹل مارکیٹنگ</h1>
-  <p>آن لائن پلیٹ فارم</p>
-  <h2 style="color:white">پولی تھین شاپر بیگ</h2>
-  <p>Shop Smart • Live Better</p>
+  <h1>JANJUA DIGITAL MARKETING</h1>
+  <p>Shopper Bags - آن لائن آرڈر فارم</p>
 </header>
 
 <div class="container">
 
-<div class="card">
-
-<h2>🛍️ آن لائن آرڈر فارم</h2>
-
-<img
-  class="product-image"
-  src="https://placehold.co/600x400?text=Polyethene+Shopper+Bags"
-  alt="پولی تھین شاپر بیگ"
->
-
-<label>شاپر بیگ کا سائز منتخب کریں</label>
-
-<select id="size" onchange="updatePrice()">
-  <option value="Small">Small - چھوٹا</option>
-  <option value="Medium">Medium - درمیانہ</option>
-  <option value="Large">Large - بڑا</option>
-  <option value="Extra Large">Extra Large - بہت بڑا</option>
-</select>
-
-<label>فی بیگ قیمت (روپے)</label>
-
-<input
-  type="number"
-  id="price"
-  value="0"
-  min="0"
-  readonly
->
-
-<div id="priceStatus">قیمت لوڈ ہو رہی ہے...</div>
-
-<label>مقدار (Quantity)</label>
-
-<input
-  type="number"
-  id="quantity"
-  value="100"
-  min="1"
-  oninput="calculateTotal()"
->
-
-<div class="total">
-  کل رقم: Rs. <span id="total">0</span>
-</div>
+<div class="card order-card">
+<h2>شاپر بیگ آرڈر فارم</h2>
 
 <label>کسٹمر کا نام</label>
-<input type="text" id="customer" placeholder="اپنا نام لکھیں">
+<input id="customerName" type="text" placeholder="اپنا نام لکھیں" required>
 
-<label>موبائل نمبر</label>
-<input type="tel" id="mobile" placeholder="03XXXXXXXXX">
+<label>موبائل / WhatsApp نمبر</label>
+<input id="mobile" type="tel" placeholder="03XXXXXXXXX" required>
 
-<label>مکمل پتہ</label>
-<textarea id="address" rows="3"
-placeholder="اپنا مکمل پتہ لکھیں"></textarea>
+<label>مکمل ڈیلیوری ایڈریس</label>
+<textarea id="address" rows="3" placeholder="اپنا مکمل پتہ لکھیں" required></textarea>
 
-<label>اضافی تفصیل</label>
-<textarea id="details" rows="2"
-placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></textarea>
+<h2>سائز اور تعداد منتخب کریں</h2>
 
-<button id="orderBtn" class="order-btn" onclick="sendOrder()">
-  WhatsApp پر آرڈر بھیجیں
+<div class="size-row">
+  <strong>سائز</strong>
+  <strong>فی بیگ ریٹ</strong>
+  <strong>تعداد</strong>
+</div>
+
+<div class="size-row">
+  <strong>Small</strong>
+  <div class="rate" id="rateSmall">لوڈ ہو رہا ہے</div>
+  <input id="qtySmall" type="number" min="0" value="0">
+</div>
+
+<div class="size-row">
+  <strong>Medium</strong>
+  <div class="rate" id="rateMedium">لوڈ ہو رہا ہے</div>
+  <input id="qtyMedium" type="number" min="0" value="0">
+</div>
+
+<div class="size-row">
+  <strong>Large</strong>
+  <div class="rate" id="rateLarge">لوڈ ہو رہا ہے</div>
+  <input id="qtyLarge" type="number" min="0" value="0">
+</div>
+
+<div class="size-row">
+  <strong>Extra Large</strong>
+  <div class="rate" id="rateExtraLarge">لوڈ ہو رہا ہے</div>
+  <input id="qtyExtraLarge" type="number" min="0" value="0">
+</div>
+
+<label>اضافی تفصیلات</label>
+<textarea id="details" rows="3" placeholder="اگر کوئی خاص ہدایت ہو تو لکھیں"></textarea>
+
+<div class="total-box">
+  کل تعداد: <span id="totalQuantity">0</span> بیگ
+  <br><br>
+  کل بل: Rs. <span id="grandTotal">0.00</span>
+</div>
+
+<button class="order-btn" id="orderBtn" onclick="sendOrder()">
+  آرڈر جمع کریں
 </button>
 
-<div id="orderStatus"></div>
-
+<p id="message" style="text-align:center;color:#075e35"></p>
 </div>
 
-<!-- CUSTOMER RECEIPT -->
+<div class="card" id="receiptBox">
+<div class="receipt">
+<h2>JANJUA TRADERS</h2>
+<p style="text-align:center">Shopper Bags - آرڈر رسید</p>
 
-<div id="receiptBox" class="receipt hidden">
+<p><b>آرڈر نمبر:</b> <span id="receiptOrderId"></span></p>
+<p><b>تاریخ:</b> <span id="receiptDate"></span></p>
+<p><b>کسٹمر:</b> <span id="receiptCustomer"></span></p>
+<p><b>موبائل:</b> <span id="receiptMobile"></span></p>
+<p><b>پتہ:</b> <span id="receiptAddress"></span></p>
 
-<div class="receipt-header">
+<table>
+<thead>
+<tr>
+<th>سائز</th>
+<th>ریٹ</th>
+<th>تعداد</th>
+<th>رقم</th>
+</tr>
+</thead>
+<tbody id="receiptItems"></tbody>
+</table>
 
-<h2>JANJUA DIGITAL MARKETING</h2>
+<h3 style="text-align:center">
+کل تعداد: <span id="receiptQuantity"></span>
+</h3>
 
-<p>آن لائن پلیٹ فارم</p>
+<h2 style="text-align:center">
+مجموعی بل: Rs. <span id="receiptTotal"></span>
+</h2>
 
-<h3>🧾 آرڈر رسید</h3>
+<p><b>تفصیلات:</b> <span id="receiptDetails"></span></p>
+<p><b>آرڈر اسٹیٹس:</b> Pending</p>
 
-</div>
-
-<div class="receipt-row">
-<span>آرڈر نمبر</span>
-<span id="receiptOrderId"></span>
-</div>
-
-<div class="receipt-row">
-<span>آرڈر کی تاریخ</span>
-<span id="receiptDate"></span>
-</div>
-
-<div class="receipt-row">
-<span>کسٹمر کا نام</span>
-<span id="receiptCustomer"></span>
-</div>
-
-<div class="receipt-row">
-<span>موبائل نمبر</span>
-<span id="receiptMobile"></span>
-</div>
-
-<div class="receipt-row">
-<span>مکمل پتہ</span>
-<span id="receiptAddress"></span>
-</div>
-
-<div class="receipt-row">
-<span>پروڈکٹ</span>
-<span>Polyethene Shopper Bag</span>
-</div>
-
-<div class="receipt-row">
-<span>سائز</span>
-<span id="receiptSize"></span>
-</div>
-
-<div class="receipt-row">
-<span>فی بیگ قیمت</span>
-<span id="receiptPrice"></span>
-</div>
-
-<div class="receipt-row">
-<span>مقدار</span>
-<span id="receiptQuantity"></span>
-</div>
-
-<div class="receipt-row">
-<span>اضافی تفصیل</span>
-<span id="receiptDetails"></span>
-</div>
-
-<div class="receipt-total">
-کل رقم: Rs. <span id="receiptTotal"></span>
-</div>
-
-<div class="receipt-row">
-<span>آرڈر اسٹیٹس</span>
-<span id="receiptStatus">Pending</span>
-</div>
-
-<div class="receipt-note">
-
-<p>
-آپ کا آرڈر جنجوعہ ڈیجیٹل مارکیٹنگ میں موصول ہو گیا ہے۔
+<p style="text-align:center">
+آپ کا آرڈر جنجوعہ ٹریڈرز کے ذریعے پروسیس کیا جائے گا۔
 </p>
-
-<p>
-آرڈر کی تصدیق کے لیے ہماری ٹیم سے رابطہ کریں۔
-</p>
-
-<strong>شکریہ! آپ کے اعتماد کا</strong>
-
 </div>
 
-<button class="print-btn" onclick="printReceipt()">
-رسید Print کریں / PDF محفوظ کریں
-</button>
-
+<button class="print-btn" onclick="printReceipt()">رسید پرنٹ / PDF محفوظ کریں</button>
 </div>
 
 </div>
 
-<footer>
-  Janjua Digital Marketing<br>
-  شکریہ! آپ کے اعتماد کا
-</footer>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
   apiKey: "AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",
   authDomain: "janjua-traders.firebaseapp.com",
@@ -406,101 +238,222 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const db = firebase.firestore();
 
-const sizeDocumentIds = {
-  "Small": "small",
-  "Medium": "medium",
-  "Large": "large",
-  "Extra Large": "extraLarge"
+const whatsappNumber = "923021725639";
+
+const sizes = [
+  {name:"Small", id:"small", qtyId:"qtySmall", rateId:"rateSmall"},
+  {name:"Medium", id:"medium", qtyId:"qtyMedium", rateId:"rateMedium"},
+  {name:"Large", id:"large", qtyId:"qtyLarge", rateId:"rateLarge"},
+  {name:"Extra Large", id:"extraLarge", qtyId:"qtyExtraLarge", rateId:"rateExtraLarge"}
+];
+
+let rates = {
+  small:0,
+  medium:0,
+  large:0,
+  extraLarge:0
 };
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+function money(value){
+  return Number(value || 0).toFixed(2);
 }
 
-// LOAD PRICE
+async function loadRates(){
+  for(const size of sizes){
+    try{
+      const doc = await db.collection("shopperBagRates")
+        .doc(size.id).get();
 
-async function updatePrice() {
-
-  const selectedSize = document.getElementById("size").value;
-  const documentId = sizeDocumentIds[selectedSize];
-
-  const priceInput = document.getElementById("price");
-  const status = document.getElementById("priceStatus");
-
-  priceInput.value = 0;
-  status.innerText = "قیمت لوڈ ہو رہی ہے...";
-
-  calculateTotal();
-
-  try {
-
-    const doc = await db.collection("shopperBagRates")
-      .doc(documentId)
-      .get();
-
-    if (doc.exists) {
-
-      const data = doc.data();
-
-      priceInput.value = Number(data.price) || 0;
-
-      status.innerText = "Admin Panel سے قیمت حاصل ہو گئی۔";
-
-    } else {
-
-      priceInput.value = 0;
-
-      status.innerText = "اس سائز کی قیمت ابھی مقرر نہیں۔";
-
+      if(doc.exists){
+        rates[size.id] = Number(doc.data().price || 0);
+        document.getElementById(size.rateId).innerText =
+          "Rs. " + money(rates[size.id]);
+      }else{
+        document.getElementById(size.rateId).innerText =
+          "ریٹ دستیاب نہیں";
+      }
+    }catch(error){
+      console.error(error);
+      document.getElementById(size.rateId).innerText =
+        "ریٹ لوڈ نہیں ہوا";
     }
+  }
+  calculateTotal();
+}
 
-    calculateTotal();
+function getItems(){
+  let items = [];
 
-  } catch(error) {
+  sizes.forEach(size=>{
+    const quantity = Math.max(
+      0,
+      Number(document.getElementById(size.qtyId).value || 0)
+    );
 
-    priceInput.value = 0;
+    const price = Number(rates[size.id] || 0);
 
-    status.innerText = "قیمت لوڈ نہیں ہوئی۔";
+    if(quantity > 0){
+      items.push({
+        size: size.name,
+        sizeId: size.id,
+        price: price,
+        quantity: quantity,
+        subtotal: price * quantity
+      });
+    }
+  });
 
-    calculateTotal();
+  return items;
+}
 
-    console.error(error);
+function calculateTotal(){
+  const items = getItems();
 
+  const totalQuantity = items.reduce(
+    (sum,item)=>sum + item.quantity,0
+  );
+
+  const total = items.reduce(
+    (sum,item)=>sum + item.subtotal,0
+  );
+
+  document.getElementById("totalQuantity").innerText =
+    totalQuantity;
+
+  document.getElementById("grandTotal").innerText =
+    money(total);
+
+  return {items,totalQuantity,total};
+}
+
+sizes.forEach(size=>{
+  document.getElementById(size.qtyId)
+    .addEventListener("input",calculateTotal);
+});
+
+function generateOrderId(){
+  const date = new Date();
+  const datePart =
+    date.getFullYear() +
+    String(date.getMonth()+1).padStart(2,"0") +
+    String(date.getDate()).padStart(2,"0");
+
+  const timePart =
+    String(date.getHours()).padStart(2,"0") +
+    String(date.getMinutes()).padStart(2,"0") +
+    String(date.getSeconds()).padStart(2,"0");
+
+  return "JT-" + datePart + "-" + timePart + "-" +
+    Math.floor(1000 + Math.random()*9000);
+}
+
+async function sendOrder(){
+
+  const customer = document.getElementById("customerName").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  const result = calculateTotal();
+
+  if(!customer || !mobile || !address){
+    alert("براہ کرم نام، موبائل نمبر اور پتہ مکمل کریں۔");
+    return;
   }
 
+  if(result.items.length === 0){
+    alert("براہ کرم کم از کم ایک سائز کی تعداد درج کریں۔");
+    return;
+  }
+
+  if(result.items.some(item=>item.price <= 0)){
+    alert("کسی منتخب سائز کا ریٹ دستیاب نہیں۔ ایڈمن سے رابطہ کریں۔");
+    return;
+  }
+
+  const button = document.getElementById("orderBtn");
+  button.disabled = true;
+  button.innerText = "آرڈر محفوظ ہو رہا ہے...";
+  document.getElementById("message").innerText = "";
+
+  const orderId = generateOrderId();
+  const date = new Date();
+
+  const order = {
+    orderId: orderId,
+    customerName: customer,
+    mobile: mobile,
+    address: address,
+    details: details,
+
+    product: "Polyethene Shopper Bag",
+
+    // Multiple sizes in one order
+    items: result.items,
+
+    // Compatibility fields for older admin code
+    size: result.items.map(item=>item.size).join(", "),
+    price: 0,
+    quantity: result.totalQuantity,
+
+    total: result.total,
+    status: "Pending",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try{
+    await db.collection("orders").doc(orderId).set(order);
+
+    showReceipt(order,date);
+
+    let itemMessage = result.items.map(item=>{
+      return item.size +
+        " | Rate: Rs. " + money(item.price) +
+        " | Qty: " + item.quantity +
+        " | Amount: Rs. " + money(item.subtotal);
+    }).join("\n");
+
+    const whatsappMessage =
+      "JANJUA TRADERS - NEW ORDER\n\n" +
+      "Order ID: " + orderId + "\n" +
+      "Customer: " + customer + "\n" +
+      "Mobile: " + mobile + "\n" +
+      "Address: " + address + "\n\n" +
+      "ORDER ITEMS:\n" + itemMessage + "\n\n" +
+      "Total Quantity: " + result.totalQuantity + "\n" +
+      "Grand Total: Rs. " + money(result.total) + "\n\n" +
+      "Details: " + details + "\n" +
+      "Status: Pending";
+
+    document.getElementById("message").innerText =
+      "آپ کا آرڈر کامیابی سے محفوظ ہو گیا ہے۔ آرڈر نمبر: " + orderId;
+
+    const whatsappUrl =
+      "https://wa.me/" + whatsappNumber +
+      "?text=" + encodeURIComponent(whatsappMessage);
+
+    window.open(whatsappUrl,"_blank");
+
+  }catch(error){
+    console.error(error);
+    alert("آرڈر محفوظ نہیں ہوا۔ براہ کرم دوبارہ کوشش کریں۔");
+  }finally{
+    button.disabled = false;
+    button.innerText = "آرڈر جمع کریں";
+  }
 }
 
-// CALCULATE TOTAL
+function showReceipt(order,date){
 
-function calculateTotal() {
-
-  let price = Number(document.getElementById("price").value);
-  let quantity = Number(document.getElementById("quantity").value);
-
-  let total = price * quantity;
-
-  document.getElementById("total").innerText =
-    total.toLocaleString("en-PK");
-
-}
-
-// SHOW RECEIPT
-
-function showReceipt(order) {
+  document.getElementById("receiptBox").style.display = "block";
 
   document.getElementById("receiptOrderId").innerText =
     order.orderId;
 
   document.getElementById("receiptDate").innerText =
-    new Date().toLocaleString("en-PK");
+    date.toLocaleString();
 
   document.getElementById("receiptCustomer").innerText =
     order.customerName;
@@ -511,177 +464,43 @@ function showReceipt(order) {
   document.getElementById("receiptAddress").innerText =
     order.address;
 
-  document.getElementById("receiptSize").innerText =
-    order.size;
-
-  document.getElementById("receiptPrice").innerText =
-    "Rs. " + Number(order.price).toLocaleString("en-PK");
-
   document.getElementById("receiptQuantity").innerText =
-    Number(order.quantity).toLocaleString("en-PK");
-
-  document.getElementById("receiptDetails").innerText =
-    order.details || "کوئی تفصیل نہیں";
+    order.quantity;
 
   document.getElementById("receiptTotal").innerText =
-    Number(order.total).toLocaleString("en-PK");
+    money(order.total);
 
-  document.getElementById("receiptStatus").innerText =
-    order.status || "Pending";
+  document.getElementById("receiptDetails").innerText =
+    order.details || "کوئی اضافی تفصیل نہیں";
 
-  document.getElementById("receiptBox")
-    .classList.remove("hidden");
+  const tbody = document.getElementById("receiptItems");
+  tbody.innerHTML = "";
+
+  order.items.forEach(item=>{
+    const row = document.createElement("tr");
+
+    [item.size,
+     "Rs. " + money(item.price),
+     item.quantity,
+     "Rs. " + money(item.subtotal)
+    ].forEach(value=>{
+      const cell = document.createElement("td");
+      cell.innerText = value;
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
 
   document.getElementById("receiptBox")
     .scrollIntoView({behavior:"smooth"});
-
 }
 
-// PRINT / PDF RECEIPT
-
-function printReceipt() {
-
+function printReceipt(){
   window.print();
-
 }
 
-// SEND ORDER
-
-async function sendOrder() {
-
-  const orderBtn = document.getElementById("orderBtn");
-  const orderStatus = document.getElementById("orderStatus");
-
-  const size = document.getElementById("size").value;
-  const price = Number(document.getElementById("price").value);
-  const quantity = Number(document.getElementById("quantity").value);
-
-  const customer = document.getElementById("customer").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const details = document.getElementById("details").value.trim();
-
-  const total = price * quantity;
-
-  if (!customer || !mobile || !address) {
-    alert("براہ کرم نام، موبائل نمبر اور مکمل پتہ درج کریں۔");
-    return;
-  }
-
-  if (price <= 0 || quantity <= 0 || !Number.isFinite(total)) {
-    alert("براہ کرم درست قیمت اور مقدار درج کریں۔");
-    return;
-  }
-
-  if (!Number.isInteger(quantity)) {
-    alert("مقدار پورے نمبروں میں درج کریں۔");
-    return;
-  }
-
-  const whatsappWindow = window.open("about:blank", "_blank");
-
-  if (!whatsappWindow) {
-    alert("براہ کرم اپنے براؤزر میں Popup کی اجازت دیں، پھر دوبارہ آرڈر کریں۔");
-    return;
-  }
-
-  orderBtn.disabled = true;
-  orderBtn.innerText = "آرڈر محفوظ ہو رہا ہے...";
-  orderStatus.innerText = "براہ کرم انتظار کریں۔";
-
-  try {
-
-    const orderRef = db.collection("orders").doc();
-
-    const orderId = "JT-" +
-      new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) +
-      "-" + orderRef.id.slice(0, 6).toUpperCase();
-
-    const order = {
-
-      orderId: orderId,
-
-      customerName: customer,
-      mobile: mobile,
-      address: address,
-      details: details,
-
-      product: "Polyethene Shopper Bag",
-      size: size,
-
-      price: price,
-      quantity: quantity,
-      total: total,
-
-      status: "Pending",
-
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-
-    };
-
-    await orderRef.set(order);
-
-    // WHATSAPP MESSAGE
-
-    const message =
-`السلام علیکم! مجھے جنجوعہ ڈیجیٹل مارکیٹنگ سے آرڈر کرنا ہے۔
-
-آرڈر نمبر: ${orderId}
-
-پروڈکٹ: پولی تھین شاپر بیگ
-سائز: ${size}
-فی بیگ قیمت: Rs. ${price}
-مقدار: ${quantity}
-کل رقم: Rs. ${total.toLocaleString("en-PK")}
-
-کسٹمر کا نام: ${customer}
-موبائل نمبر: ${mobile}
-پتہ: ${address}
-اضافی تفصیل: ${details}
-
-آرڈر اسٹیٹس: Pending
-
-براہ کرم میرا آرڈر کنفرم کریں۔
-شکریہ!`;
-
-    const whatsappNumber = "923021725639";
-
-    const url = "https://wa.me/" + whatsappNumber +
-      "?text=" + encodeURIComponent(message);
-
-    whatsappWindow.location.href = url;
-
-    orderStatus.innerText =
-      "آپ کا آرڈر Firebase میں محفوظ ہو گیا۔ آرڈر نمبر: " + orderId;
-
-    orderBtn.innerText = "آرڈر محفوظ ہو گیا";
-
-    // SHOW CUSTOMER RECEIPT
-
-    showReceipt(order);
-
-  } catch(error) {
-
-    whatsappWindow.close();
-
-    console.error("Order save error:", error);
-
-    orderStatus.innerText =
-      "آرڈر محفوظ نہیں ہوا۔ براہ کرم دوبارہ کوشش کریں۔";
-
-    alert("Firebase میں آرڈر محفوظ نہیں ہوا: " + error.message);
-
-    orderBtn.disabled = false;
-    orderBtn.innerText = "WhatsApp پر آرڈر بھیجیں";
-
-  }
-
-}
-
-// INITIAL PRICE LOAD
-
-updatePrice();
-
+loadRates();
 </script>
 
 </body>

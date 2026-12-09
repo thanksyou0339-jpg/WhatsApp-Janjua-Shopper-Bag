@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Janjua Digital Marketing - Shopper Bags</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #222;
+}
+
+header {
+  background: linear-gradient(135deg, #063b75, #0878c9);
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  font-size: 25px;
+  margin: 5px;
+}
+
+header p {
+  margin: 8px;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0001;
+}
+
+.product-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: #07569b;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.total {
+  background: #e0f2fe;
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #07569b;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-btn {
+  background: #16a34a;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>جنجوعہ ڈیجیٹل مارکیٹنگ</h1>
+  <p>آن لائن پلیٹ فارم</p>
+  <h2 style="color:white">پولی تھین شاپر بیگ</h2>
+  <p>Shop Smart • Live Better</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h2>🛍️ آن لائن آرڈر فارم</h2>
+
+<img
+  class="product-image"
+  src="https://placehold.co/600x400?text=Polyethene+Shopper+Bags"
+  alt="پولی تھین شاپر بیگ"
+>
+
+<label>شاپر بیگ کا سائز منتخب کریں</label>
+
+<select id="size" onchange="calculateTotal()">
+  <option value="Small">Small - چھوٹا</option>
+  <option value="Medium">Medium - درمیانہ</option>
+  <option value="Large">Large - بڑا</option>
+  <option value="Extra Large">Extra Large - بہت بڑا</option>
+</select>
+
+<label>فی بیگ قیمت (روپے)</label>
+
+<input
+  type="number"
+  id="price"
+  value="0"
+  min="0"
+  oninput="calculateTotal()"
+>
+
+<label>مقدار (Quantity)</label>
+
+<input
+  type="number"
+  id="quantity"
+  value="100"
+  min="1"
+  oninput="calculateTotal()"
+>
+
+<div class="total">
+  کل رقم: Rs. <span id="total">0</span>
+</div>
+
+<label>کسٹمر کا نام</label>
+<input type="text" id="customer" placeholder="اپنا نام لکھیں">
+
+<label>موبائل نمبر</label>
+<input type="tel" id="mobile" placeholder="03XXXXXXXXX">
+
+<label>مکمل پتہ</label>
+<textarea id="address" rows="3"
+placeholder="اپنا مکمل پتہ لکھیں"></textarea>
+
+<label>اضافی تفصیل</label>
+<textarea id="details" rows="2"
+placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></textarea>
+
+<button class="order-btn" onclick="sendOrder()">
+  WhatsApp پر آرڈر بھیجیں
+</button>
+
+</div>
+</div>
+
+<footer>
+  Janjua Digital Marketing<br>
+  شکریہ! آپ کے اعتماد کا
+</footer>
+
+<script>
+
+// قیمت اور مقدار کا حساب
+
+function calculateTotal() {
+  let price = Number(document.getElementById("price").value);
+  let quantity = Number(document.getElementById("quantity").value);
+
+  let total = price * quantity;
+
+  document.getElementById("total").innerText =
+    total.toLocaleString("en-PK");
+}
+
+// WhatsApp آرڈر
+
+function sendOrder() {
+
+  let size = document.getElementById("size").value;
+  let price = Number(document.getElementById("price").value);
+  let quantity = Number(document.getElementById("quantity").value);
+
+  let customer = document.getElementById("customer").value.trim();
+  let mobile = document.getElementById("mobile").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let details = document.getElementById("details").value.trim();
+
+  let total = price * quantity;
+
+  if (!customer || !mobile || !address) {
+    alert("براہ کرم نام، موبائل نمبر اور مکمل پتہ درج کریں۔");
+    return;
+  }
+
+  if (price <= 0 || quantity <= 0) {
+    alert("براہ کرم درست قیمت اور مقدار درج کریں۔");
+    return;
+  }
+
+  let message =
+`السلام علیکم! مجھے جنجوعہ ڈیجیٹل مارکیٹنگ سے آرڈر کرنا ہے۔
+
+پروڈکٹ: پولی تھین شاپر بیگ
+سائز: ${size}
+فی بیگ قیمت: Rs. ${price}
+مقدار: ${quantity}
+کل رقم: Rs. ${total}
+
+کسٹمر کا نام: ${customer}
+موبائل نمبر: ${mobile}
+پتہ: ${address}
+اضافی تفصیل: ${details}
+
+براہ کرم میرا آرڈر کنفرم کریں۔
+شکریہ!`;
+
+  let whatsappNumber = "923021725639";
+
+  let url = "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+calculateTotal();
+
+</script>
+
+</body>
+</html>

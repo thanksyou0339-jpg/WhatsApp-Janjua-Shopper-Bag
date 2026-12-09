@@ -8,116 +8,38 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  color:#222;
-}
-header{
-  background:#075e35;
-  color:white;
-  text-align:center;
-  padding:20px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#222}
+header{background:#075e35;color:white;text-align:center;padding:20px}
 header h1{margin:0;font-size:24px}
-header p{margin:8px 0 0}
-.container{
-  max-width:1000px;
-  margin:20px auto;
-  padding:12px;
-}
-.card{
-  background:white;
-  padding:18px;
-  border-radius:12px;
-  margin-bottom:20px;
-  box-shadow:0 3px 12px #0001;
-}
-h2{
-  color:#075e35;
-  text-align:center;
-}
-label{
-  display:block;
-  font-weight:bold;
-  margin-top:12px;
-}
-input,select{
-  width:100%;
-  padding:12px;
-  margin-top:6px;
-  border:1px solid #ccc;
-  border-radius:7px;
-  font-size:16px;
-}
-button{
-  border:0;
-  border-radius:8px;
-  padding:12px;
-  cursor:pointer;
-  font-size:16px;
-}
-.btn{
-  width:100%;
-  margin-top:12px;
-  background:#075e35;
-  color:white;
-}
-.logout{
-  background:#b91c1c;
-  color:white;
-  width:100%;
-  margin-bottom:12px;
-}
-.refresh{
-  background:#2563eb;
-  color:white;
-  width:100%;
-  margin-bottom:12px;
-}
-.order{
-  border:1px solid #ddd;
-  border-right:5px solid #075e35;
-  padding:15px;
-  border-radius:10px;
-  margin-top:15px;
-  background:#fff;
-}
-.order h3{color:#075e35}
-.items-table{
-  width:100%;
-  border-collapse:collapse;
-  margin:12px 0;
-}
-.items-table th,.items-table td{
-  border:1px solid #ddd;
-  padding:8px;
-  text-align:center;
-}
+.container{max-width:1000px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #0001}
+h2{text-align:center;color:#075e35}
+label{display:block;font-weight:bold;margin-top:12px}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{border:0;border-radius:8px;padding:12px;cursor:pointer;font-size:15px}
+.btn{width:100%;margin-top:12px;background:#075e35;color:white}
+.logout{background:#b91c1c;color:white;width:100%;margin-bottom:12px}
+.refresh{background:#2563eb;color:white;width:100%;margin-bottom:12px}
+.delete{background:#b91c1c;color:white}
+.edit{background:#d97706;color:white}
+.save{background:#075e35;color:white}
+.whatsapp{background:#128c7e;color:white;width:100%;margin-top:10px}
+.order{border:1px solid #ddd;border-right:5px solid #075e35;padding:15px;border-radius:10px;margin-top:15px;background:#fff}
+.items-table{width:100%;border-collapse:collapse;margin:12px 0}
+.items-table th,.items-table td{border:1px solid #ddd;padding:7px;text-align:center}
 .items-table th{background:#e6f7ed}
-.total{
-  background:#e6f7ed;
-  padding:12px;
-  border-radius:8px;
-  font-size:19px;
-  font-weight:bold;
-  text-align:center;
-}
-.whatsapp{
-  background:#128c7e;
-  color:white;
-  width:100%;
-  margin-top:10px;
-}
-.status-label{margin-top:12px}
+.total{background:#e6f7ed;padding:12px;border-radius:8px;font-size:18px;font-weight:bold;text-align:center}
 .hidden{display:none}
 .error{color:#b91c1c;text-align:center}
 .success{color:#075e35;text-align:center}
+.item-card{border:1px solid #ddd;padding:12px;border-radius:9px;margin-top:10px}
+.item-actions{display:flex;gap:8px;margin-top:10px}
+.item-actions button{flex:1}
+.small-note{font-size:13px;color:#666}
 @media(max-width:600px){
-  .container{padding:8px}
-  .card{padding:12px}
-  .items-table th,.items-table td{padding:5px;font-size:13px}
+.container{padding:8px}
+.card{padding:12px}
+.items-table th,.items-table td{padding:5px;font-size:12px}
 }
 </style>
 </head>
@@ -125,8 +47,8 @@ button{
 <body>
 
 <header>
-  <h1>JANJUA — ADMIN PANEL</h1>
-  <p>DIGITAL MARKETING • SHOPPER BAG MANAGEMENT</p>
+<h1>JANJUA — ADMIN PANEL</h1>
+<p>DIGITAL MARKETING • SHOPPER BAG MANAGEMENT</p>
 </header>
 
 <div class="container">
@@ -134,60 +56,85 @@ button{
 <!-- LOGIN -->
 <div class="card" id="loginSection">
 <h2>ایڈمن لاگ اِن</h2>
-
 <label>ای میل</label>
-<input type="email" id="loginEmail"
-placeholder="ایڈمن Gmail درج کریں">
-
+<input type="email" id="loginEmail" placeholder="ایڈمن Gmail درج کریں">
 <label>پاس ورڈ</label>
-<input type="password" id="loginPassword"
-placeholder="اپنا پاس ورڈ درج کریں">
-
-<button class="btn" id="loginBtn" onclick="loginAdmin()">
-لاگ اِن کریں
-</button>
-
+<input type="password" id="loginPassword" placeholder="پاس ورڈ درج کریں">
+<button class="btn" onclick="loginAdmin()">لاگ اِن کریں</button>
 <p id="loginMessage" class="error"></p>
 </div>
 
-<!-- ADMIN DASHBOARD -->
 <div id="adminSection" class="hidden">
 
 <button class="logout" onclick="logoutAdmin()">لاگ آؤٹ</button>
 
-<!-- RATES -->
+<!-- FIXED SHOPPER RATES -->
 <div class="card">
-<h2>شاپر بیگ ریٹ مینجمنٹ</h2>
-<p style="text-align:center">
-یہاں ہر سائز کا فی بیگ ریٹ تبدیل کریں۔
-</p>
+<h2>چار بنیادی شاپرز کے ریٹ</h2>
 
-<label>Small ریٹ (روپے)</label>
+<label>پاؤ کلو شاپر (7×9 انچ) ریٹ</label>
 <input type="number" id="rateSmall" min="0" step="0.01">
 
-<label>Medium ریٹ (روپے)</label>
+<label>آدھا کلو شاپر (8×11 انچ) ریٹ</label>
 <input type="number" id="rateMedium" min="0" step="0.01">
 
-<label>Large ریٹ (روپے)</label>
+<label>ایک کلو شاپر (10×13 انچ) ریٹ</label>
 <input type="number" id="rateLarge" min="0" step="0.01">
 
-<label>Extra Large ریٹ (روپے)</label>
+<label>دو کلو شاپر (12×15 انچ) ریٹ</label>
 <input type="number" id="rateExtraLarge" min="0" step="0.01">
 
-<button class="btn" onclick="saveRates()">تمام ریٹ محفوظ کریں</button>
-
+<button class="btn" onclick="saveRates()">چاروں ریٹ محفوظ کریں</button>
 <p id="rateMessage" class="success"></p>
+</div>
+
+<!-- EXTRA ITEMS MANAGER -->
+<div class="card">
+<h2>نئی آئٹمز شامل کریں</h2>
+
+<p class="small-note">
+یہاں آپ جتنی چاہیں اضافی آئٹمز شامل کر سکتے ہیں۔
+یہ آئٹمز کسٹمر کے آرڈر فارم میں بھی دکھائی جائیں گی۔
+</p>
+
+<input type="hidden" id="editingItemId">
+
+<label>آئٹم کا نام</label>
+<input id="newItemName" placeholder="مثلاً دودھ والا شاپر">
+
+<label>سائز یا تفصیل</label>
+<input id="newItemSize" placeholder="مثلاً 12×15 انچ یا اپنی تفصیل">
+
+<label>فی آئٹم ریٹ (روپے)</label>
+<input id="newItemPrice" type="number" min="0" step="0.01" placeholder="ریٹ درج کریں">
+
+<label>آئٹم کی اکائی</label>
+<select id="newItemUnit">
+<option value="piece">فی عدد</option>
+<option value="bag">فی بیگ</option>
+<option value="pack">فی پیکٹ</option>
+<option value="other">دیگر</option>
+</select>
+
+<button class="btn" onclick="saveExtraItem()" id="itemSaveButton">
+آئٹم محفوظ کریں
+</button>
+
+<button class="btn hidden" id="cancelEditButton" style="background:#555" onclick="cancelItemEdit()">
+ایڈیٹنگ منسوخ کریں
+</button>
+
+<p id="itemMessage" class="success"></p>
+
+<h2>محفوظ شدہ اضافی آئٹمز</h2>
+<div id="extraItemsList">آئٹمز لوڈ ہو رہی ہیں...</div>
 </div>
 
 <!-- ORDERS -->
 <div class="card">
 <h2>کسٹمر آرڈرز</h2>
-
 <button class="refresh" onclick="loadOrders()">آرڈرز ریفریش کریں</button>
-
-<div id="ordersList">
-آرڈرز لوڈ ہو رہے ہیں...
-</div>
+<div id="ordersList">آرڈرز لوڈ ہو رہے ہیں...</div>
 </div>
 
 </div>
@@ -214,15 +161,14 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 const ADMIN_EMAIL = "thanksyou0339@gmail.com";
-const WHATSAPP_BUSINESS = "923021725639";
 
 let currentAdmin = null;
 
 const rateFields = [
-  {id:"small", input:"rateSmall", name:"Small"},
-  {id:"medium", input:"rateMedium", name:"Medium"},
-  {id:"large", input:"rateLarge", name:"Large"},
-  {id:"extraLarge", input:"rateExtraLarge", name:"Extra Large"}
+  {id:"small",input:"rateSmall",name:"پاؤ کلو شاپر (7×9 انچ)"},
+  {id:"medium",input:"rateMedium",name:"آدھا کلو شاپر (8×11 انچ)"},
+  {id:"large",input:"rateLarge",name:"ایک کلو شاپر (10×13 انچ)"},
+  {id:"extraLarge",input:"rateExtraLarge",name:"دو کلو شاپر (12×15 انچ)"}
 ];
 
 function money(value){
@@ -240,7 +186,6 @@ function safeText(value){
 
 // LOGIN
 async function loginAdmin(){
-
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
   const message = document.getElementById("loginMessage");
@@ -264,9 +209,8 @@ async function loginAdmin(){
   }
 }
 
-// AUTH STATE
+// AUTH
 auth.onAuthStateChanged(async user=>{
-
   if(user && user.email &&
      user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()){
 
@@ -276,10 +220,10 @@ auth.onAuthStateChanged(async user=>{
     document.getElementById("adminSection").classList.remove("hidden");
 
     await loadRates();
+    await loadExtraItems();
     await loadOrders();
 
   }else{
-
     currentAdmin = null;
 
     document.getElementById("loginSection").classList.remove("hidden");
@@ -293,67 +237,47 @@ auth.onAuthStateChanged(async user=>{
   }
 });
 
-// LOGOUT
 async function logoutAdmin(){
   await auth.signOut();
 }
 
-// LOAD RATES
+// FIXED RATES
 async function loadRates(){
-
-  document.getElementById("rateMessage").innerText =
-    "ریٹ لوڈ ہو رہے ہیں...";
-
   try{
-
     for(const rate of rateFields){
+      const doc = await db.collection("shopperBagRates").doc(rate.id).get();
 
-      const doc = await db.collection("shopperBagRates")
-        .doc(rate.id).get();
-
-      if(doc.exists){
-        document.getElementById(rate.input).value =
-          Number(doc.data().price || 0);
-      }else{
-        document.getElementById(rate.input).value = 0;
-      }
+      document.getElementById(rate.input).value =
+        doc.exists ? Number(doc.data().price || 0) : 0;
     }
 
     document.getElementById("rateMessage").innerText =
-      "ریٹ کامیابی سے لوڈ ہوگئے۔";
+      "چاروں ریٹ لوڈ ہوگئے۔";
 
   }catch(error){
-
     document.getElementById("rateMessage").innerText =
       "ریٹ لوڈ کرنے میں مسئلہ: " + error.message;
   }
 }
 
-// SAVE RATES
 async function saveRates(){
-
   if(!currentAdmin){
-    alert("براہ کرم ایڈمن لاگ اِن کریں۔");
+    alert("ایڈمن لاگ اِن ضروری ہے۔");
     return;
   }
 
   try{
-
     const batch = db.batch();
 
     for(const rate of rateFields){
-
-      const value = Number(
-        document.getElementById(rate.input).value
-      );
+      const value = Number(document.getElementById(rate.input).value);
 
       if(!Number.isFinite(value) || value < 0){
         alert(rate.name + " کا ریٹ درست درج کریں۔");
         return;
       }
 
-      const ref = db.collection("shopperBagRates")
-        .doc(rate.id);
+      const ref = db.collection("shopperBagRates").doc(rate.id);
 
       batch.set(ref,{
         size:rate.name,
@@ -366,28 +290,175 @@ async function saveRates(){
     await batch.commit();
 
     document.getElementById("rateMessage").innerText =
-      "تمام ریٹ کامیابی سے محفوظ ہوگئے۔";
+      "چاروں ریٹ محفوظ ہوگئے۔";
 
-    alert("تمام ریٹ محفوظ ہوگئے۔");
+    alert("چاروں ریٹ محفوظ ہوگئے۔");
 
   }catch(error){
-
     document.getElementById("rateMessage").innerText =
       "ریٹ محفوظ نہیں ہوئے: " + error.message;
   }
 }
 
+// EXTRA ITEMS: CREATE / EDIT
+async function saveExtraItem(){
+  if(!currentAdmin){
+    alert("ایڈمن لاگ اِن ضروری ہے۔");
+    return;
+  }
+
+  const name = document.getElementById("newItemName").value.trim();
+  const size = document.getElementById("newItemSize").value.trim();
+  const price = Number(document.getElementById("newItemPrice").value);
+  const unit = document.getElementById("newItemUnit").value;
+  const editingId = document.getElementById("editingItemId").value;
+
+  if(!name){
+    alert("آئٹم کا نام درج کریں۔");
+    return;
+  }
+
+  if(!Number.isFinite(price) || price < 0){
+    alert("درست ریٹ درج کریں۔");
+    return;
+  }
+
+  try{
+    const data = {
+      name:name,
+      size:size,
+      price:price,
+      unit:unit,
+      active:true,
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    if(editingId){
+      await db.collection("shopperBagItems").doc(editingId).update(data);
+      document.getElementById("itemMessage").innerText =
+        "آئٹم تبدیل ہو کر محفوظ ہوگئی۔";
+    }else{
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection("shopperBagItems").add(data);
+      document.getElementById("itemMessage").innerText =
+        "نئی آئٹم محفوظ ہوگئی۔";
+    }
+
+    cancelItemEdit();
+    await loadExtraItems();
+
+  }catch(error){
+    document.getElementById("itemMessage").innerText =
+      "آئٹم محفوظ نہیں ہوئی: " + error.message;
+  }
+}
+
+// LOAD EXTRA ITEMS
+async function loadExtraItems(){
+  const list = document.getElementById("extraItemsList");
+  list.innerHTML = "آئٹمز لوڈ ہو رہی ہیں...";
+
+  try{
+    const snapshot = await db.collection("shopperBagItems")
+      .orderBy("createdAt","desc")
+      .get();
+
+    if(snapshot.empty){
+      list.innerHTML = "<p>ابھی کوئی اضافی آئٹم شامل نہیں کی گئی۔</p>";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    snapshot.forEach(doc=>{
+      const item = doc.data();
+      const id = doc.id;
+
+      list.innerHTML += `
+        <div class="item-card">
+          <b>${safeText(item.name)}</b>
+          <p>سائز / تفصیل: ${safeText(item.size || "درج نہیں")}</p>
+          <p>ریٹ: Rs. ${money(item.price)}</p>
+          <p>اکائی: ${safeText(item.unit || "piece")}</p>
+          <div class="item-actions">
+            <button class="edit" onclick="editExtraItem('${id}')">ایڈٹ</button>
+            <button class="delete" onclick="deleteExtraItem('${id}')">ڈیلیٹ</button>
+          </div>
+        </div>
+      `;
+    });
+
+  }catch(error){
+    list.innerHTML =
+      "<p class='error'>آئٹمز لوڈ نہیں ہوئیں: " +
+      safeText(error.message) + "</p>";
+  }
+}
+
+// EDIT EXTRA ITEM
+async function editExtraItem(id){
+  try{
+    const doc = await db.collection("shopperBagItems").doc(id).get();
+
+    if(!doc.exists){
+      alert("آئٹم نہیں ملی۔");
+      return;
+    }
+
+    const item = doc.data();
+
+    document.getElementById("editingItemId").value = id;
+    document.getElementById("newItemName").value = item.name || "";
+    document.getElementById("newItemSize").value = item.size || "";
+    document.getElementById("newItemPrice").value = item.price || 0;
+    document.getElementById("newItemUnit").value = item.unit || "piece";
+
+    document.getElementById("itemSaveButton").innerText =
+      "تبدیلی محفوظ کریں";
+
+    document.getElementById("cancelEditButton").classList.remove("hidden");
+
+    document.getElementById("newItemName").scrollIntoView({
+      behavior:"smooth"
+    });
+
+  }catch(error){
+    alert("آئٹم کھولنے میں مسئلہ: " + error.message);
+  }
+}
+
+function cancelItemEdit(){
+  document.getElementById("editingItemId").value = "";
+  document.getElementById("newItemName").value = "";
+  document.getElementById("newItemSize").value = "";
+  document.getElementById("newItemPrice").value = "";
+  document.getElementById("newItemUnit").value = "piece";
+  document.getElementById("itemSaveButton").innerText = "آئٹم محفوظ کریں";
+  document.getElementById("cancelEditButton").classList.add("hidden");
+}
+
+// DELETE EXTRA ITEM
+async function deleteExtraItem(id){
+  if(!confirm("کیا آپ واقعی یہ آئٹم ڈیلیٹ کرنا چاہتے ہیں؟")) return;
+
+  try{
+    await db.collection("shopperBagItems").doc(id).delete();
+    alert("آئٹم ڈیلیٹ ہوگئی۔");
+    await loadExtraItems();
+
+  }catch(error){
+    alert("آئٹم ڈیلیٹ نہیں ہوئی: " + error.message);
+  }
+}
+
 // LOAD ORDERS
 async function loadOrders(){
-
   const list = document.getElementById("ordersList");
   list.innerHTML = "آرڈرز لوڈ ہو رہے ہیں...";
 
   try{
-
     const snapshot = await db.collection("orders")
-      .orderBy("createdAt","desc")
-      .get();
+      .orderBy("createdAt","desc").get();
 
     if(snapshot.empty){
       list.innerHTML = "<p>ابھی کوئی آرڈر موجود نہیں۔</p>";
@@ -397,25 +468,27 @@ async function loadOrders(){
     list.innerHTML = "";
 
     snapshot.forEach(doc=>{
-      const order = doc.data();
-      const docId = doc.id;
-
-      list.innerHTML += renderOrder(order,docId);
+      list.innerHTML += renderOrder(doc.data(),doc.id);
     });
 
   }catch(error){
-
     list.innerHTML =
       "<p class='error'>آرڈرز لوڈ نہیں ہوئے: " +
       safeText(error.message) + "</p>";
   }
 }
 
-// ORDER ITEMS: supports new and old orders
+// GET OLD AND NEW ORDER ITEMS
 function getOrderItems(order){
-
-  if(Array.isArray(order.items) && order.items.length > 0){
-    return order.items;
+  if(Array.isArray(order.items) && order.items.length){
+    return order.items.map(item=>({
+      size:item.size || item.name || "آئٹم",
+      price:Number(item.price || 0),
+      quantity:Number(item.quantity || 0),
+      subtotal:Number(item.subtotal != null
+        ? item.subtotal
+        : Number(item.price || 0) * Number(item.quantity || 0))
+    }));
   }
 
   if(order.size){
@@ -423,8 +496,7 @@ function getOrderItems(order){
       size:order.size,
       price:Number(order.price || 0),
       quantity:Number(order.quantity || 0),
-      subtotal:Number(order.price || 0) *
-               Number(order.quantity || 0)
+      subtotal:Number(order.price || 0) * Number(order.quantity || 0)
     }];
   }
 
@@ -433,119 +505,172 @@ function getOrderItems(order){
 
 // RENDER ORDER
 function renderOrder(order,docId){
-
   const items = getOrderItems(order);
 
-  const rows = items.map(item=>`
+  const rows = items.map((item,index)=>`
     <tr>
       <td>${safeText(item.size)}</td>
       <td>Rs. ${money(item.price)}</td>
-      <td>${safeText(item.quantity)}</td>
+      <td>${item.quantity}</td>
       <td>Rs. ${money(item.subtotal)}</td>
+      <td>
+        <button class="edit" onclick="changeItemQuantity('${docId}',${index})">تعداد تبدیل</button>
+        <button class="delete" onclick="removeOrderItem('${docId}',${index})">حذف</button>
+      </td>
     </tr>
   `).join("");
 
   let dateText = "تاریخ دستیاب نہیں";
-
   if(order.createdAt && order.createdAt.toDate){
     dateText = order.createdAt.toDate().toLocaleString();
   }
 
-  const statuses = [
-    "Pending",
-    "Confirmed",
-    "Processing",
-    "Delivered",
-    "Cancelled"
-  ];
-
-  const selectedStatus = order.status || "Pending";
+  const statuses = ["Pending","Confirmed","Processing","Delivered","Cancelled"];
 
   const statusOptions = statuses.map(status=>`
-    <option value="${status}"
-      ${status === selectedStatus ? "selected" : ""}>
+    <option value="${status}" ${status === (order.status || "Pending") ? "selected" : ""}>
       ${status}
     </option>
   `).join("");
 
   return `
   <div class="order">
-
     <h3>آرڈر نمبر: ${safeText(order.orderId || docId)}</h3>
-
     <p><b>کسٹمر:</b> ${safeText(order.customerName)}</p>
     <p><b>موبائل:</b> ${safeText(order.mobile)}</p>
     <p><b>پتہ:</b> ${safeText(order.address)}</p>
-    <p><b>پروڈکٹ:</b> ${safeText(order.product || "Shopper Bags")}</p>
     <p><b>تاریخ:</b> ${safeText(dateText)}</p>
 
     <table class="items-table">
       <thead>
         <tr>
-          <th>سائز</th>
+          <th>آئٹم</th>
           <th>ریٹ</th>
           <th>تعداد</th>
           <th>رقم</th>
+          <th>انتظام</th>
         </tr>
       </thead>
-      <tbody>
-        ${rows}
-      </tbody>
+      <tbody>${rows}</tbody>
     </table>
 
     <div class="total">
-      کل تعداد: ${safeText(order.quantity || 0)} بیگ
+      کل تعداد: ${Number(order.quantity || items.reduce((s,i)=>s+i.quantity,0))}
       <br><br>
       مجموعی بل: Rs. ${money(order.total)}
     </div>
 
     <p><b>تفصیلات:</b> ${safeText(order.details || "کوئی تفصیل نہیں")}</p>
 
-    <label class="status-label">آرڈر اسٹیٹس</label>
-
-    <select onchange="updateStatus('${safeText(docId)}',this.value)">
+    <label>آرڈر اسٹیٹس</label>
+    <select onchange="updateStatus('${docId}',this.value)">
       ${statusOptions}
     </select>
 
-    <button class="whatsapp"
-      onclick="sendWhatsApp('${safeText(docId)}')">
+    <button class="whatsapp" onclick="sendWhatsApp('${docId}')">
       WhatsApp پر کسٹمر کو تصدیق بھیجیں
     </button>
+  </div>`;
+}
 
-  </div>
-  `;
+// SAVE MODIFIED ORDER ITEMS
+async function saveOrderItems(docId,items){
+  const validItems = items.filter(item=>Number(item.quantity)>0)
+    .map(item=>({
+      size:item.size,
+      price:Number(item.price || 0),
+      quantity:Number(item.quantity),
+      subtotal:Number(item.price || 0) * Number(item.quantity)
+    }));
+
+  const totalQuantity = validItems.reduce((s,i)=>s+i.quantity,0);
+  const total = validItems.reduce((s,i)=>s+i.subtotal,0);
+
+  await db.collection("orders").doc(docId).update({
+    items:validItems,
+    quantity:totalQuantity,
+    total:total,
+    size:validItems.map(i=>i.size).join(", "),
+    price:0,
+    itemsUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  await loadOrders();
+}
+
+// CHANGE QUANTITY
+async function changeItemQuantity(docId,index){
+  try{
+    const ref = db.collection("orders").doc(docId);
+    const doc = await ref.get();
+
+    if(!doc.exists) return alert("آرڈر نہیں ملا۔");
+
+    const items = getOrderItems(doc.data());
+    if(!items[index]) return;
+
+    const answer = prompt(
+      "نئی تعداد درج کریں:",
+      String(items[index].quantity)
+    );
+
+    if(answer === null) return;
+
+    const quantity = Number(answer);
+
+    if(!Number.isInteger(quantity) || quantity < 0){
+      alert("تعداد صفر یا اس سے بڑا مکمل عدد ہونی چاہیے۔");
+      return;
+    }
+
+    items[index].quantity = quantity;
+
+    await saveOrderItems(docId,items);
+    alert("آرڈر کی تعداد اور بل تبدیل ہوگئے۔");
+
+  }catch(error){
+    alert("تعداد تبدیل نہیں ہوئی: " + error.message);
+  }
+}
+
+// DELETE ITEM FROM ORDER
+async function removeOrderItem(docId,index){
+  if(!confirm("کیا آپ اس آرڈر سے یہ آئٹم حذف کرنا چاہتے ہیں؟")) return;
+
+  try{
+    const ref = db.collection("orders").doc(docId);
+    const doc = await ref.get();
+
+    if(!doc.exists) return alert("آرڈر نہیں ملا۔");
+
+    const items = getOrderItems(doc.data());
+    items.splice(index,1);
+
+    await saveOrderItems(docId,items);
+    alert("آئٹم آرڈر سے حذف ہوگئی اور بل دوبارہ بن گیا۔");
+
+  }catch(error){
+    alert("آئٹم حذف نہیں ہوئی: " + error.message);
+  }
 }
 
 // UPDATE STATUS
 async function updateStatus(docId,status){
-
-  if(!currentAdmin){
-    alert("ایڈمن لاگ اِن ضروری ہے۔");
-    return;
-  }
-
   try{
-
     await db.collection("orders").doc(docId).update({
       status:status,
       statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
     });
-
     alert("آرڈر اسٹیٹس تبدیل ہوگیا۔");
-
   }catch(error){
-
     alert("اسٹیٹس تبدیل نہیں ہوا: " + error.message);
   }
 }
 
-// SEND CUSTOMER WHATSAPP
+// WHATSAPP CUSTOMER CONFIRMATION
 async function sendWhatsApp(docId){
-
   try{
-
-    const doc = await db.collection("orders")
-      .doc(docId).get();
+    const doc = await db.collection("orders").doc(docId).get();
 
     if(!doc.exists){
       alert("آرڈر نہیں ملا۔");
@@ -555,12 +680,15 @@ async function sendWhatsApp(docId){
     const order = doc.data();
     const items = getOrderItems(order);
 
-    const itemMessage = items.map(item=>{
-      return item.size +
-        " | Rate: Rs. " + money(item.price) +
-        " | Quantity: " + item.quantity +
-        " | Amount: Rs. " + money(item.subtotal);
-    }).join("\n");
+    const itemMessage = items.map(item=>
+      item.size +
+      " | Rate: Rs. " + money(item.price) +
+      " | Quantity: " + item.quantity +
+      " | Amount: Rs. " + money(item.subtotal)
+    ).join("\n");
+
+    const totalQuantity = items.reduce((s,i)=>s+i.quantity,0);
+    const total = items.reduce((s,i)=>s+i.subtotal,0);
 
     const message =
       "JANJUA TRADERS - ORDER CONFIRMATION\n\n" +
@@ -568,27 +696,25 @@ async function sendWhatsApp(docId){
       "Customer: " + (order.customerName || "") + "\n" +
       "Mobile: " + (order.mobile || "") + "\n\n" +
       "ORDER ITEMS:\n" + itemMessage + "\n\n" +
-      "Total Quantity: " + (order.quantity || 0) + "\n" +
-      "Grand Total: Rs. " + money(order.total) + "\n\n" +
+      "Total Quantity: " + totalQuantity + "\n" +
+      "Grand Total: Rs. " + money(total) + "\n\n" +
       "Status: " + (order.status || "Pending") + "\n\n" +
       "Your order is being processed through JANJUA TRADERS.";
 
     const phone = String(order.mobile || "")
-      .replace(/\D/g,"")
-      .replace(/^0/,"92");
+      .replace(/\D/g,"").replace(/^0/,"92");
 
     if(!phone){
       alert("کسٹمر کا موبائل نمبر دستیاب نہیں۔");
       return;
     }
 
-    const url = "https://wa.me/" + phone +
-      "?text=" + encodeURIComponent(message);
-
-    window.open(url,"_blank");
+    window.open(
+      "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
 
   }catch(error){
-
     alert("WhatsApp پیغام تیار نہیں ہوا: " + error.message);
   }
 }

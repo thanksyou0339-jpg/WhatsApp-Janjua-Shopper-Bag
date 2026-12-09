@@ -3,216 +3,201 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Janjua Digital Marketing Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JANJUA - ADMIN PANEL</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#222;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 15px;
-  color: #222;
+header{
+  background:#075e35;
+  color:white;
+  text-align:center;
+  padding:20px;
 }
-
-.container {
-  max-width: 750px;
-  margin: 20px auto;
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0}
+.container{
+  max-width:1000px;
+  margin:20px auto;
+  padding:12px;
 }
-
-.box {
-  background: white;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0002;
+.card{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px #0001;
 }
-
-h2 {
-  text-align: center;
-  color: #07569b;
+h2{
+  color:#075e35;
+  text-align:center;
 }
-
-h3 {
-  color: #07569b;
+label{
+  display:block;
+  font-weight:bold;
+  margin-top:12px;
 }
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
+input,select{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:7px;
+  font-size:16px;
 }
-
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 8px;
-  background: #0878c9;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px;
+  cursor:pointer;
+  font-size:16px;
 }
-
-button:disabled {
-  background: #999;
+.btn{
+  width:100%;
+  margin-top:12px;
+  background:#075e35;
+  color:white;
 }
-
-.logout {
-  background: #dc2626;
+.logout{
+  background:#b91c1c;
+  color:white;
+  width:100%;
+  margin-bottom:12px;
 }
-
-.refresh {
-  background: #059669;
+.refresh{
+  background:#2563eb;
+  color:white;
+  width:100%;
+  margin-bottom:12px;
 }
-
-.whatsapp {
-  background: #16a34a;
+.order{
+  border:1px solid #ddd;
+  border-right:5px solid #075e35;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+  background:#fff;
 }
-
-.hidden {
-  display: none;
+.order h3{color:#075e35}
+.items-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
 }
-
-.rate {
-  border: 1px solid #ddd;
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 10px;
+.items-table th,.items-table td{
+  border:1px solid #ddd;
+  padding:8px;
+  text-align:center;
 }
-
-.order-card {
-  border: 1px solid #ddd;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 12px;
-  background: #fff;
+.items-table th{background:#e6f7ed}
+.total{
+  background:#e6f7ed;
+  padding:12px;
+  border-radius:8px;
+  font-size:19px;
+  font-weight:bold;
+  text-align:center;
 }
-
-.order-card p {
-  margin: 8px 0;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.whatsapp{
+  background:#128c7e;
+  color:white;
+  width:100%;
+  margin-top:10px;
 }
-
-.order-number {
-  color: #07569b;
-  font-weight: bold;
-  font-size: 17px;
-}
-
-.status {
-  background: #f1f5f9;
-  padding: 10px;
-  border-radius: 8px;
-  margin-top: 12px;
-}
-
-#message {
-  text-align: center;
-  margin-top: 15px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-#ordersMessage {
-  text-align: center;
-  margin: 12px 0;
+.status-label{margin-top:12px}
+.hidden{display:none}
+.error{color:#b91c1c;text-align:center}
+.success{color:#075e35;text-align:center}
+@media(max-width:600px){
+  .container{padding:8px}
+  .card{padding:12px}
+  .items-table th,.items-table td{padding:5px;font-size:13px}
 }
 </style>
 </head>
 
 <body>
 
+<header>
+  <h1>JANJUA — ADMIN PANEL</h1>
+  <p>DIGITAL MARKETING • SHOPPER BAG MANAGEMENT</p>
+</header>
+
 <div class="container">
 
-<div class="box">
+<!-- LOGIN -->
+<div class="card" id="loginSection">
+<h2>ایڈمن لاگ اِن</h2>
 
-<h2>Janjua Digital Marketing</h2>
+<label>ای میل</label>
+<input type="email" id="loginEmail"
+placeholder="ایڈمن Gmail درج کریں">
 
+<label>پاس ورڈ</label>
+<input type="password" id="loginPassword"
+placeholder="اپنا پاس ورڈ درج کریں">
+
+<button class="btn" id="loginBtn" onclick="loginAdmin()">
+لاگ اِن کریں
+</button>
+
+<p id="loginMessage" class="error"></p>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminSection" class="hidden">
+
+<button class="logout" onclick="logoutAdmin()">لاگ آؤٹ</button>
+
+<!-- RATES -->
+<div class="card">
+<h2>شاپر بیگ ریٹ مینجمنٹ</h2>
 <p style="text-align:center">
-Shopper Bags Admin Panel
+یہاں ہر سائز کا فی بیگ ریٹ تبدیل کریں۔
 </p>
 
-<div id="loginBox">
+<label>Small ریٹ (روپے)</label>
+<input type="number" id="rateSmall" min="0" step="0.01">
 
-<h3>Admin Login</h3>
+<label>Medium ریٹ (روپے)</label>
+<input type="number" id="rateMedium" min="0" step="0.01">
 
-<input
-  id="email"
-  type="email"
-  placeholder="Admin Email"
->
+<label>Large ریٹ (روپے)</label>
+<input type="number" id="rateLarge" min="0" step="0.01">
 
-<input
-  id="password"
-  type="password"
-  placeholder="Password"
->
+<label>Extra Large ریٹ (روپے)</label>
+<input type="number" id="rateExtraLarge" min="0" step="0.01">
 
-<button onclick="login()">Login</button>
+<button class="btn" onclick="saveRates()">تمام ریٹ محفوظ کریں</button>
 
+<p id="rateMessage" class="success"></p>
 </div>
 
-<div id="adminBox" class="hidden">
-
-<button class="logout" onclick="logout()">Logout</button>
-
-</div>
-
-<div id="message"></div>
-
-</div>
-
-<!-- RATE MANAGEMENT -->
-
-<div id="ratesBox" class="box hidden">
-
-<h2>شاپر بیگ کے ریٹس</h2>
-
-<div id="rates"></div>
-
-<button id="saveRatesBtn" onclick="saveRates()">
-Save All Prices
-</button>
-
-</div>
-
-<!-- CUSTOMER ORDERS -->
-
-<div id="ordersBox" class="box hidden">
-
+<!-- ORDERS -->
+<div class="card">
 <h2>کسٹمر آرڈرز</h2>
 
-<button class="refresh" onclick="loadOrders()">
-آرڈرز Refresh کریں
-</button>
+<button class="refresh" onclick="loadOrders()">آرڈرز ریفریش کریں</button>
 
-<div id="ordersMessage">
+<div id="ordersList">
 آرڈرز لوڈ ہو رہے ہیں...
 </div>
-
-<div id="orders"></div>
-
 </div>
 
 </div>
+</div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig = {
   apiKey: "AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",
   authDomain: "janjua-traders.firebaseapp.com",
@@ -228,501 +213,385 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const adminEmail = "thanksyou0339@gmail.com";
+const ADMIN_EMAIL = "thanksyou0339@gmail.com";
+const WHATSAPP_BUSINESS = "923021725639";
 
-const sizes = [
-  {id:"small", name:"Small"},
-  {id:"medium", name:"Medium"},
-  {id:"large", name:"Large"},
-  {id:"extraLarge", name:"Extra Large"}
+let currentAdmin = null;
+
+const rateFields = [
+  {id:"small", input:"rateSmall", name:"Small"},
+  {id:"medium", input:"rateMedium", name:"Medium"},
+  {id:"large", input:"rateLarge", name:"Large"},
+  {id:"extraLarge", input:"rateExtraLarge", name:"Extra Large"}
 ];
 
-const orderStatuses = [
-  "Pending",
-  "Confirmed",
-  "Processing",
-  "Delivered",
-  "Cancelled"
-];
-
-function showMessage(message) {
-  document.getElementById("message").innerText = message;
+function money(value){
+  return Number(value || 0).toFixed(2);
 }
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+function safeText(value){
+  return String(value == null ? "" : value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 }
 
-// ADMIN LOGIN
+// LOGIN
+async function loginAdmin(){
 
-function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+  message.innerText = "";
 
-  if(email.toLowerCase() !== adminEmail) {
-    showMessage("صرف Admin لاگ اِن کر سکتا ہے۔");
+  if(!email || !password){
+    message.innerText = "ای میل اور پاس ورڈ درج کریں۔";
     return;
   }
 
-  auth.signInWithEmailAndPassword(email, password)
-    .catch(error => showMessage(error.message));
+  if(email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
+    message.innerText = "یہ ایڈمن ای میل نہیں ہے۔";
+    return;
+  }
 
+  try{
+    await auth.signInWithEmailAndPassword(email,password);
+  }catch(error){
+    message.innerText = "لاگ اِن ناکام: " + error.message;
+  }
 }
 
 // AUTH STATE
-
-auth.onAuthStateChanged(async user => {
+auth.onAuthStateChanged(async user=>{
 
   if(user && user.email &&
-     user.email.toLowerCase() === adminEmail) {
+     user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()){
 
-    document.getElementById("loginBox").classList.add("hidden");
+    currentAdmin = user;
 
-    document.getElementById("adminBox").classList.remove("hidden");
-
-    document.getElementById("ratesBox").classList.remove("hidden");
-
-    document.getElementById("ordersBox").classList.remove("hidden");
-
-    showMessage("Admin کامیابی سے Login ہو گیا۔");
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("adminSection").classList.remove("hidden");
 
     await loadRates();
-
     await loadOrders();
 
-  } else {
+  }else{
 
-    document.getElementById("loginBox").classList.remove("hidden");
+    currentAdmin = null;
 
-    document.getElementById("adminBox").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+    document.getElementById("adminSection").classList.add("hidden");
 
-    document.getElementById("ratesBox").classList.add("hidden");
-
-    document.getElementById("ordersBox").classList.add("hidden");
-
+    if(user){
+      await auth.signOut();
+      document.getElementById("loginMessage").innerText =
+        "صرف اصل ایڈمن کو اجازت ہے۔";
+    }
   }
-
 });
 
+// LOGOUT
+async function logoutAdmin(){
+  await auth.signOut();
+}
+
 // LOAD RATES
+async function loadRates(){
 
-async function loadRates() {
+  document.getElementById("rateMessage").innerText =
+    "ریٹ لوڈ ہو رہے ہیں...";
 
-  const area = document.getElementById("rates");
+  try{
 
-  area.innerHTML = "";
-
-  for(const item of sizes) {
-
-    try {
+    for(const rate of rateFields){
 
       const doc = await db.collection("shopperBagRates")
-        .doc(item.id)
-        .get();
+        .doc(rate.id).get();
 
-      const price = doc.exists ? doc.data().price : 0;
-
-      area.innerHTML += `
-        <div class="rate">
-
-          <b>${escapeHtml(item.name)}</b>
-
-          <input
-            type="number"
-            min="0"
-            step="0.01"
-            id="price_${item.id}"
-            value="${Number(price) || 0}"
-            placeholder="قیمت روپے میں"
-          >
-
-          <small>فی بیگ قیمت (روپے)</small>
-
-        </div>
-      `;
-
-    } catch(error) {
-
-      showMessage("ریٹس لوڈ نہیں ہوئے: " + error.message);
-
-      return;
-
+      if(doc.exists){
+        document.getElementById(rate.input).value =
+          Number(doc.data().price || 0);
+      }else{
+        document.getElementById(rate.input).value = 0;
+      }
     }
 
-  }
+    document.getElementById("rateMessage").innerText =
+      "ریٹ کامیابی سے لوڈ ہوگئے۔";
 
+  }catch(error){
+
+    document.getElementById("rateMessage").innerText =
+      "ریٹ لوڈ کرنے میں مسئلہ: " + error.message;
+  }
 }
 
 // SAVE RATES
+async function saveRates(){
 
-async function saveRates() {
-
-  if(!auth.currentUser ||
-     auth.currentUser.email.toLowerCase() !== adminEmail) {
-
-    showMessage("Admin Login ضروری ہے۔");
-
+  if(!currentAdmin){
+    alert("براہ کرم ایڈمن لاگ اِن کریں۔");
     return;
   }
 
-  const button = document.getElementById("saveRatesBtn");
+  try{
 
-  button.disabled = true;
+    const batch = db.batch();
 
-  button.innerText = "محفوظ ہو رہا ہے...";
+    for(const rate of rateFields){
 
-  try {
-
-    for(const item of sizes) {
-
-      const price = Number(
-        document.getElementById("price_" + item.id).value
+      const value = Number(
+        document.getElementById(rate.input).value
       );
 
-      if(!Number.isFinite(price) || price < 0) {
-
-        showMessage("براہ کرم درست قیمت درج کریں۔");
-
+      if(!Number.isFinite(value) || value < 0){
+        alert(rate.name + " کا ریٹ درست درج کریں۔");
         return;
-
       }
 
-      await db.collection("shopperBagRates")
-        .doc(item.id)
-        .set({
+      const ref = db.collection("shopperBagRates")
+        .doc(rate.id);
 
-          size: item.name,
-
-          price: price,
-
-          unit: "per piece",
-
-          updatedAt:
-            firebase.firestore.FieldValue.serverTimestamp()
-
-        }, {merge:true});
-
+      batch.set(ref,{
+        size:rate.name,
+        price:value,
+        unit:"per bag",
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+      },{merge:true});
     }
 
-    showMessage("تمام قیمتیں کامیابی سے محفوظ ہو گئیں!");
+    await batch.commit();
 
-  } catch(error) {
+    document.getElementById("rateMessage").innerText =
+      "تمام ریٹ کامیابی سے محفوظ ہوگئے۔";
 
-    showMessage("قیمت محفوظ نہیں ہوئی: " + error.message);
+    alert("تمام ریٹ محفوظ ہوگئے۔");
 
-  } finally {
+  }catch(error){
 
-    button.disabled = false;
-
-    button.innerText = "Save All Prices";
-
+    document.getElementById("rateMessage").innerText =
+      "ریٹ محفوظ نہیں ہوئے: " + error.message;
   }
-
 }
 
-// LOAD CUSTOMER ORDERS
+// LOAD ORDERS
+async function loadOrders(){
 
-async function loadOrders() {
+  const list = document.getElementById("ordersList");
+  list.innerHTML = "آرڈرز لوڈ ہو رہے ہیں...";
 
-  const area = document.getElementById("orders");
-
-  const statusMessage = document.getElementById("ordersMessage");
-
-  area.innerHTML = "";
-
-  statusMessage.innerText = "آرڈرز لوڈ ہو رہے ہیں...";
-
-  if(!auth.currentUser ||
-     auth.currentUser.email.toLowerCase() !== adminEmail) {
-
-    statusMessage.innerText = "Admin Login ضروری ہے۔";
-
-    return;
-
-  }
-
-  try {
+  try{
 
     const snapshot = await db.collection("orders")
-      .orderBy("createdAt", "desc")
+      .orderBy("createdAt","desc")
       .get();
 
-    if(snapshot.empty) {
-
-      statusMessage.innerText = "ابھی کوئی آرڈر موجود نہیں۔";
-
+    if(snapshot.empty){
+      list.innerHTML = "<p>ابھی کوئی آرڈر موجود نہیں۔</p>";
       return;
-
     }
 
-    statusMessage.innerText =
-      "کل آرڈرز: " + snapshot.size;
+    list.innerHTML = "";
 
-    snapshot.forEach(doc => {
-
+    snapshot.forEach(doc=>{
       const order = doc.data();
+      const docId = doc.id;
 
-      let dateText = "تاریخ دستیاب نہیں";
-
-      if(order.createdAt && order.createdAt.toDate) {
-
-        dateText = order.createdAt.toDate()
-          .toLocaleString("en-PK");
-
-      }
-
-      const currentStatus = order.status || "Pending";
-
-      const statusOptions = orderStatuses.map(status => {
-
-        return `
-          <option
-            value="${escapeHtml(status)}"
-            ${currentStatus === status ? "selected" : ""}
-          >
-            ${escapeHtml(status)}
-          </option>
-        `;
-
-      }).join("");
-
-      area.innerHTML += `
-
-        <div class="order-card">
-
-          <p class="order-number">
-            آرڈر نمبر: ${escapeHtml(order.orderId || doc.id)}
-          </p>
-
-          <p>
-            <b>کسٹمر:</b>
-            ${escapeHtml(order.customerName)}
-          </p>
-
-          <p>
-            <b>موبائل:</b>
-            ${escapeHtml(order.mobile)}
-          </p>
-
-          <p>
-            <b>پتہ:</b>
-            ${escapeHtml(order.address)}
-          </p>
-
-          <p>
-            <b>پروڈکٹ:</b>
-            ${escapeHtml(order.product)}
-          </p>
-
-          <p>
-            <b>سائز:</b>
-            ${escapeHtml(order.size)}
-          </p>
-
-          <p>
-            <b>فی بیگ قیمت:</b>
-            Rs. ${Number(order.price || 0).toLocaleString("en-PK")}
-          </p>
-
-          <p>
-            <b>مقدار:</b>
-            ${Number(order.quantity || 0).toLocaleString("en-PK")}
-          </p>
-
-          <p>
-            <b>کل رقم:</b>
-            Rs. ${Number(order.total || 0).toLocaleString("en-PK")}
-          </p>
-
-          <p>
-            <b>اضافی تفصیل:</b>
-            ${escapeHtml(order.details || "کوئی تفصیل نہیں")}
-          </p>
-
-          <p>
-            <b>آرڈر کی تاریخ:</b>
-            ${escapeHtml(dateText)}
-          </p>
-
-          <div class="status">
-
-            <label>آرڈر اسٹیٹس تبدیل کریں</label>
-
-            <select id="status_${doc.id}">
-              ${statusOptions}
-            </select>
-
-            <button
-              onclick="updateOrderStatus('${doc.id}')"
-            >
-              اسٹیٹس محفوظ کریں
-            </button>
-
-            <button
-              class="whatsapp"
-              onclick="sendOrderWhatsApp('${doc.id}')"
-            >
-              WhatsApp پر کنفرمیشن بھیجیں
-            </button>
-
-          </div>
-
-        </div>
-
-      `;
-
+      list.innerHTML += renderOrder(order,docId);
     });
 
-  } catch(error) {
+  }catch(error){
 
-    statusMessage.innerText =
-      "آرڈرز لوڈ نہیں ہوئے: " + error.message;
-
+    list.innerHTML =
+      "<p class='error'>آرڈرز لوڈ نہیں ہوئے: " +
+      safeText(error.message) + "</p>";
   }
-
 }
 
-// SEND ORDER CONFIRMATION ON WHATSAPP
+// ORDER ITEMS: supports new and old orders
+function getOrderItems(order){
 
-async function sendOrderWhatsApp(documentId) {
-
-  if(!auth.currentUser ||
-     auth.currentUser.email.toLowerCase() !== adminEmail) {
-
-    alert("Admin Login ضروری ہے۔");
-
-    return;
-
+  if(Array.isArray(order.items) && order.items.length > 0){
+    return order.items;
   }
 
-  try {
+  if(order.size){
+    return [{
+      size:order.size,
+      price:Number(order.price || 0),
+      quantity:Number(order.quantity || 0),
+      subtotal:Number(order.price || 0) *
+               Number(order.quantity || 0)
+    }];
+  }
+
+  return [];
+}
+
+// RENDER ORDER
+function renderOrder(order,docId){
+
+  const items = getOrderItems(order);
+
+  const rows = items.map(item=>`
+    <tr>
+      <td>${safeText(item.size)}</td>
+      <td>Rs. ${money(item.price)}</td>
+      <td>${safeText(item.quantity)}</td>
+      <td>Rs. ${money(item.subtotal)}</td>
+    </tr>
+  `).join("");
+
+  let dateText = "تاریخ دستیاب نہیں";
+
+  if(order.createdAt && order.createdAt.toDate){
+    dateText = order.createdAt.toDate().toLocaleString();
+  }
+
+  const statuses = [
+    "Pending",
+    "Confirmed",
+    "Processing",
+    "Delivered",
+    "Cancelled"
+  ];
+
+  const selectedStatus = order.status || "Pending";
+
+  const statusOptions = statuses.map(status=>`
+    <option value="${status}"
+      ${status === selectedStatus ? "selected" : ""}>
+      ${status}
+    </option>
+  `).join("");
+
+  return `
+  <div class="order">
+
+    <h3>آرڈر نمبر: ${safeText(order.orderId || docId)}</h3>
+
+    <p><b>کسٹمر:</b> ${safeText(order.customerName)}</p>
+    <p><b>موبائل:</b> ${safeText(order.mobile)}</p>
+    <p><b>پتہ:</b> ${safeText(order.address)}</p>
+    <p><b>پروڈکٹ:</b> ${safeText(order.product || "Shopper Bags")}</p>
+    <p><b>تاریخ:</b> ${safeText(dateText)}</p>
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>سائز</th>
+          <th>ریٹ</th>
+          <th>تعداد</th>
+          <th>رقم</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows}
+      </tbody>
+    </table>
+
+    <div class="total">
+      کل تعداد: ${safeText(order.quantity || 0)} بیگ
+      <br><br>
+      مجموعی بل: Rs. ${money(order.total)}
+    </div>
+
+    <p><b>تفصیلات:</b> ${safeText(order.details || "کوئی تفصیل نہیں")}</p>
+
+    <label class="status-label">آرڈر اسٹیٹس</label>
+
+    <select onchange="updateStatus('${safeText(docId)}',this.value)">
+      ${statusOptions}
+    </select>
+
+    <button class="whatsapp"
+      onclick="sendWhatsApp('${safeText(docId)}')">
+      WhatsApp پر کسٹمر کو تصدیق بھیجیں
+    </button>
+
+  </div>
+  `;
+}
+
+// UPDATE STATUS
+async function updateStatus(docId,status){
+
+  if(!currentAdmin){
+    alert("ایڈمن لاگ اِن ضروری ہے۔");
+    return;
+  }
+
+  try{
+
+    await db.collection("orders").doc(docId).update({
+      status:status,
+      statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("آرڈر اسٹیٹس تبدیل ہوگیا۔");
+
+  }catch(error){
+
+    alert("اسٹیٹس تبدیل نہیں ہوا: " + error.message);
+  }
+}
+
+// SEND CUSTOMER WHATSAPP
+async function sendWhatsApp(docId){
+
+  try{
 
     const doc = await db.collection("orders")
-      .doc(documentId)
-      .get();
+      .doc(docId).get();
 
-    if(!doc.exists) {
-
-      alert("آرڈر موجود نہیں ہے۔");
-
+    if(!doc.exists){
+      alert("آرڈر نہیں ملا۔");
       return;
-
     }
 
     const order = doc.data();
+    const items = getOrderItems(order);
 
-    const select = document.getElementById("status_" + documentId);
-
-    const status = select ? select.value : (order.status || "Pending");
-
-    let phone = String(order.mobile || "")
-      .replace(/\D/g, "");
-
-    if(phone.startsWith("0")) {
-
-      phone = "92" + phone.substring(1);
-
-    }
-
-    if(!phone.startsWith("92") || phone.length < 12) {
-
-      alert("کسٹمر کا پاکستانی موبائل نمبر درست نہیں ہے۔");
-
-      return;
-
-    }
+    const itemMessage = items.map(item=>{
+      return item.size +
+        " | Rate: Rs. " + money(item.price) +
+        " | Quantity: " + item.quantity +
+        " | Amount: Rs. " + money(item.subtotal);
+    }).join("\n");
 
     const message =
-`السلام علیکم ${order.customerName || "محترم کسٹمر"}!
+      "JANJUA TRADERS - ORDER CONFIRMATION\n\n" +
+      "Order ID: " + (order.orderId || docId) + "\n" +
+      "Customer: " + (order.customerName || "") + "\n" +
+      "Mobile: " + (order.mobile || "") + "\n\n" +
+      "ORDER ITEMS:\n" + itemMessage + "\n\n" +
+      "Total Quantity: " + (order.quantity || 0) + "\n" +
+      "Grand Total: Rs. " + money(order.total) + "\n\n" +
+      "Status: " + (order.status || "Pending") + "\n\n" +
+      "Your order is being processed through JANJUA TRADERS.";
 
-Janjua Digital Marketing کی طرف سے آپ کے آرڈر کی معلومات:
+    const phone = String(order.mobile || "")
+      .replace(/\D/g,"")
+      .replace(/^0/,"92");
 
-آرڈر نمبر: ${order.orderId || documentId}
-پروڈکٹ: ${order.product || "Shopper Bags"}
-سائز: ${order.size || ""}
-مقدار: ${order.quantity || 0}
-فی بیگ قیمت: Rs. ${order.price || 0}
-کل رقم: Rs. ${order.total || 0}
-آرڈر اسٹیٹس: ${status}
+    if(!phone){
+      alert("کسٹمر کا موبائل نمبر دستیاب نہیں۔");
+      return;
+    }
 
-آپ کا آرڈر موصول ہو گیا ہے۔
-مزید معلومات کے لیے ہم سے رابطہ کریں۔
-
-شکریہ!
-Janjua Digital Marketing`;
-
-    const url =
-      "https://wa.me/" + phone +
+    const url = "https://wa.me/" + phone +
       "?text=" + encodeURIComponent(message);
 
-    window.open(url, "_blank");
+    window.open(url,"_blank");
 
-  } catch(error) {
+  }catch(error){
 
-    alert("WhatsApp میسج تیار نہیں ہوا: " + error.message);
-
+    alert("WhatsApp پیغام تیار نہیں ہوا: " + error.message);
   }
-
 }
-
-// UPDATE ORDER STATUS
-
-async function updateOrderStatus(documentId) {
-
-  if(!auth.currentUser ||
-     auth.currentUser.email.toLowerCase() !== adminEmail) {
-
-    alert("Admin Login ضروری ہے۔");
-
-    return;
-
-  }
-
-  const select = document.getElementById("status_" + documentId);
-
-  const newStatus = select.value;
-
-  try {
-
-    await db.collection("orders")
-      .doc(documentId)
-      .update({
-
-        status: newStatus,
-
-        statusUpdatedAt:
-          firebase.firestore.FieldValue.serverTimestamp()
-
-      });
-
-    alert("آرڈر اسٹیٹس کامیابی سے تبدیل ہو گیا۔");
-
-    await loadOrders();
-
-  } catch(error) {
-
-    alert("اسٹیٹس تبدیل نہیں ہوا: " + error.message);
-
-  }
-
-}
-
-// LOGOUT
-
-function logout() {
-
-  auth.signOut();
-
-  showMessage("آپ Logout ہو گئے ہیں۔");
-
-}
-
 </script>
 
 </body>

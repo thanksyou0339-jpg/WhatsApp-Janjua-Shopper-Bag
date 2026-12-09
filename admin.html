@@ -4,57 +4,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Janjua Shopper Bags Admin</title>
+
+<title>Janjua Digital Marketing Admin Panel</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   margin: 0;
-  padding: 18px;
+  padding: 15px;
+  color: #222;
 }
+
 .container {
-  max-width: 500px;
-  margin: 25px auto;
+  max-width: 750px;
+  margin: 20px auto;
+}
+
+.box {
   background: white;
-  padding: 22px;
+  padding: 20px;
+  margin-bottom: 20px;
   border-radius: 15px;
   box-shadow: 0 3px 12px #0002;
 }
-h2 { text-align:center; color:#07569b; }
-input {
-  width:100%;
-  padding:13px;
-  margin:9px 0;
-  border:1px solid #ccc;
-  border-radius:8px;
-  box-sizing:border-box;
-  font-size:16px;
+
+h2 {
+  text-align: center;
+  color: #07569b;
 }
+
+h3 {
+  color: #07569b;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
 button {
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border:0;
-  border-radius:8px;
-  background:#0878c9;
-  color:white;
-  font-size:17px;
-  cursor:pointer;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #0878c9;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
 }
-.logout { background:#dc2626; }
+
+button:disabled {
+  background: #999;
+}
+
+.logout {
+  background: #dc2626;
+}
+
+.refresh {
+  background: #059669;
+}
+
+.hidden {
+  display: none;
+}
+
 .rate {
-  border:1px solid #ddd;
-  padding:12px;
-  margin-top:14px;
-  border-radius:10px;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
 }
-.hidden { display:none; }
+
+.order-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.order-card p {
+  margin: 8px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.order-number {
+  color: #07569b;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.status {
+  background: #f1f5f9;
+  padding: 10px;
+  border-radius: 8px;
+}
+
 #message {
-  text-align:center;
-  margin-top:15px;
-  font-weight:bold;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
+
+#ordersMessage {
+  text-align: center;
+  margin: 12px 0;
+}
+
 </style>
 </head>
 
@@ -62,33 +131,75 @@ button {
 
 <div class="container">
 
+<div class="box">
+
 <h2>Janjua Digital Marketing</h2>
-<p style="text-align:center">Shopper Bags Admin Panel</p>
+
+<p style="text-align:center">
+Shopper Bags Admin Panel
+</p>
 
 <div id="loginBox">
+
 <h3>Admin Login</h3>
 
-<input id="email" type="email"
-placeholder="Admin Email">
+<input
+  id="email"
+  type="email"
+  placeholder="Admin Email"
+>
 
-<input id="password" type="password"
-placeholder="Password">
+<input
+  id="password"
+  type="password"
+  placeholder="Password"
+>
 
 <button onclick="login()">Login</button>
+
 </div>
 
 <div id="adminBox" class="hidden">
 
-<h3>شاپر بیگ کے ریٹس تبدیل کریں</h3>
-
-<div id="rates"></div>
-
-<button onclick="saveRates()">Save All Prices</button>
 <button class="logout" onclick="logout()">Logout</button>
 
 </div>
 
 <div id="message"></div>
+
+</div>
+
+<!-- RATE MANAGEMENT -->
+
+<div id="ratesBox" class="box hidden">
+
+<h2>شاپر بیگ کے ریٹس</h2>
+
+<div id="rates"></div>
+
+<button id="saveRatesBtn" onclick="saveRates()">
+Save All Prices
+</button>
+
+</div>
+
+<!-- CUSTOMER ORDERS -->
+
+<div id="ordersBox" class="box hidden">
+
+<h2>کسٹمر آرڈرز</h2>
+
+<button class="refresh" onclick="loadOrders()">
+آرڈرز Refresh کریں
+</button>
+
+<div id="ordersMessage">
+آرڈرز لوڈ ہو رہے ہیں...
+</div>
+
+<div id="orders"></div>
+
+</div>
 
 </div>
 
@@ -122,11 +233,31 @@ const sizes = [
   {id:"extraLarge", name:"Extra Large"}
 ];
 
+const orderStatuses = [
+  "Pending",
+  "Confirmed",
+  "Processing",
+  "Delivered",
+  "Cancelled"
+];
+
 function showMessage(message) {
   document.getElementById("message").innerText = message;
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// ADMIN LOGIN
+
 function login() {
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -137,29 +268,50 @@ function login() {
 
   auth.signInWithEmailAndPassword(email, password)
     .catch(error => showMessage(error.message));
+
 }
+
+// AUTH STATE
 
 auth.onAuthStateChanged(async user => {
 
-  if(user && user.email.toLowerCase() === adminEmail) {
+  if(user && user.email &&
+     user.email.toLowerCase() === adminEmail) {
 
     document.getElementById("loginBox").classList.add("hidden");
+
     document.getElementById("adminBox").classList.remove("hidden");
 
+    document.getElementById("ratesBox").classList.remove("hidden");
+
+    document.getElementById("ordersBox").classList.remove("hidden");
+
+    showMessage("Admin کامیابی سے Login ہو گیا۔");
+
     await loadRates();
+
+    await loadOrders();
 
   } else {
 
     document.getElementById("loginBox").classList.remove("hidden");
+
     document.getElementById("adminBox").classList.add("hidden");
+
+    document.getElementById("ratesBox").classList.add("hidden");
+
+    document.getElementById("ordersBox").classList.add("hidden");
 
   }
 
 });
 
+// LOAD RATES
+
 async function loadRates() {
 
   const area = document.getElementById("rates");
+
   area.innerHTML = "";
 
   for(const item of sizes) {
@@ -167,36 +319,59 @@ async function loadRates() {
     try {
 
       const doc = await db.collection("shopperBagRates")
-        .doc(item.id).get();
+        .doc(item.id)
+        .get();
 
       const price = doc.exists ? doc.data().price : 0;
 
       area.innerHTML += `
         <div class="rate">
-          <b>${item.name}</b>
-          <input type="number" min="0" step="0.01"
+
+          <b>${escapeHtml(item.name)}</b>
+
+          <input
+            type="number"
+            min="0"
+            step="0.01"
             id="price_${item.id}"
             value="${Number(price) || 0}"
-            placeholder="قیمت روپے میں">
+            placeholder="قیمت روپے میں"
+          >
+
           <small>فی بیگ قیمت (روپے)</small>
+
         </div>
       `;
 
     } catch(error) {
+
       showMessage("ریٹس لوڈ نہیں ہوئے: " + error.message);
+
       return;
+
     }
+
   }
 
 }
+
+// SAVE RATES
 
 async function saveRates() {
 
   if(!auth.currentUser ||
      auth.currentUser.email.toLowerCase() !== adminEmail) {
+
     showMessage("Admin Login ضروری ہے۔");
+
     return;
   }
+
+  const button = document.getElementById("saveRatesBtn");
+
+  button.disabled = true;
+
+  button.innerText = "محفوظ ہو رہا ہے...";
 
   try {
 
@@ -207,16 +382,26 @@ async function saveRates() {
       );
 
       if(!Number.isFinite(price) || price < 0) {
+
         showMessage("براہ کرم درست قیمت درج کریں۔");
+
         return;
+
       }
 
       await db.collection("shopperBagRates")
-        .doc(item.id).set({
+        .doc(item.id)
+        .set({
+
           size: item.name,
+
           price: price,
+
           unit: "per piece",
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+
+          updatedAt:
+            firebase.firestore.FieldValue.serverTimestamp()
+
         }, {merge:true});
 
     }
@@ -227,15 +412,224 @@ async function saveRates() {
 
     showMessage("قیمت محفوظ نہیں ہوئی: " + error.message);
 
+  } finally {
+
+    button.disabled = false;
+
+    button.innerText = "Save All Prices";
+
   }
 
 }
 
+// LOAD CUSTOMER ORDERS
+
+async function loadOrders() {
+
+  const area = document.getElementById("orders");
+
+  const statusMessage = document.getElementById("ordersMessage");
+
+  area.innerHTML = "";
+
+  statusMessage.innerText = "آرڈرز لوڈ ہو رہے ہیں...";
+
+  if(!auth.currentUser ||
+     auth.currentUser.email.toLowerCase() !== adminEmail) {
+
+    statusMessage.innerText = "Admin Login ضروری ہے۔";
+
+    return;
+
+  }
+
+  try {
+
+    const snapshot = await db.collection("orders")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    if(snapshot.empty) {
+
+      statusMessage.innerText = "ابھی کوئی آرڈر موجود نہیں۔";
+
+      return;
+
+    }
+
+    statusMessage.innerText =
+      "کل آرڈرز: " + snapshot.size;
+
+    snapshot.forEach(doc => {
+
+      const order = doc.data();
+
+      let dateText = "تاریخ دستیاب نہیں";
+
+      if(order.createdAt && order.createdAt.toDate) {
+
+        dateText = order.createdAt.toDate()
+          .toLocaleString("en-PK");
+
+      }
+
+      const currentStatus = order.status || "Pending";
+
+      const statusOptions = orderStatuses.map(status => {
+
+        return `
+          <option
+            value="${escapeHtml(status)}"
+            ${currentStatus === status ? "selected" : ""}
+          >
+            ${escapeHtml(status)}
+          </option>
+        `;
+
+      }).join("");
+
+      area.innerHTML += `
+
+        <div class="order-card">
+
+          <p class="order-number">
+            آرڈر نمبر: ${escapeHtml(order.orderId || doc.id)}
+          </p>
+
+          <p>
+            <b>کسٹمر:</b>
+            ${escapeHtml(order.customerName)}
+          </p>
+
+          <p>
+            <b>موبائل:</b>
+            ${escapeHtml(order.mobile)}
+          </p>
+
+          <p>
+            <b>پتہ:</b>
+            ${escapeHtml(order.address)}
+          </p>
+
+          <p>
+            <b>پروڈکٹ:</b>
+            ${escapeHtml(order.product)}
+          </p>
+
+          <p>
+            <b>سائز:</b>
+            ${escapeHtml(order.size)}
+          </p>
+
+          <p>
+            <b>فی بیگ قیمت:</b>
+            Rs. ${Number(order.price || 0).toLocaleString("en-PK")}
+          </p>
+
+          <p>
+            <b>مقدار:</b>
+            ${Number(order.quantity || 0).toLocaleString("en-PK")}
+          </p>
+
+          <p>
+            <b>کل رقم:</b>
+            Rs. ${Number(order.total || 0).toLocaleString("en-PK")}
+          </p>
+
+          <p>
+            <b>اضافی تفصیل:</b>
+            ${escapeHtml(order.details || "کوئی تفصیل نہیں")}
+          </p>
+
+          <p>
+            <b>آرڈر کی تاریخ:</b>
+            ${escapeHtml(dateText)}
+          </p>
+
+          <div class="status">
+
+            <label>آرڈر اسٹیٹس تبدیل کریں</label>
+
+            <select id="status_${doc.id}">
+              ${statusOptions}
+            </select>
+
+            <button
+              onclick="updateOrderStatus('${doc.id}')"
+            >
+              اسٹیٹس محفوظ کریں
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+    });
+
+  } catch(error) {
+
+    statusMessage.innerText =
+      "آرڈرز لوڈ نہیں ہوئے: " + error.message;
+
+  }
+
+}
+
+// UPDATE ORDER STATUS
+
+async function updateOrderStatus(documentId) {
+
+  if(!auth.currentUser ||
+     auth.currentUser.email.toLowerCase() !== adminEmail) {
+
+    alert("Admin Login ضروری ہے۔");
+
+    return;
+
+  }
+
+  const select = document.getElementById("status_" + documentId);
+
+  const newStatus = select.value;
+
+  try {
+
+    await db.collection("orders")
+      .doc(documentId)
+      .update({
+
+        status: newStatus,
+
+        statusUpdatedAt:
+          firebase.firestore.FieldValue.serverTimestamp()
+
+      });
+
+    alert("آرڈر اسٹیٹس کامیابی سے تبدیل ہو گیا۔");
+
+    await loadOrders();
+
+  } catch(error) {
+
+    alert("اسٹیٹس تبدیل نہیں ہوا: " + error.message);
+
+  }
+
+}
+
+// LOGOUT
+
 function logout() {
+
   auth.signOut();
+
   showMessage("آپ Logout ہو گئے ہیں۔");
+
 }
 
 </script>
+
 </body>
 </html>

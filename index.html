@@ -8,9 +8,7 @@
 <title>Janjua Digital Marketing - Shopper Bags</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -26,15 +24,8 @@ header {
   padding: 25px 12px;
 }
 
-header h1 {
-  font-size: 25px;
-  margin: 5px;
-}
-
-header p {
-  margin: 8px;
-  font-size: 16px;
-}
+header h1 { font-size: 25px; margin: 5px; }
+header p { margin: 8px; font-size: 16px; }
 
 .container {
   max-width: 600px;
@@ -75,6 +66,12 @@ input, select, textarea {
   font-size: 16px;
 }
 
+input[readonly] {
+  background: #f1f5f9;
+  color: #07569b;
+  font-weight: bold;
+}
+
 .total {
   background: #e0f2fe;
   padding: 15px;
@@ -107,6 +104,12 @@ footer {
   padding: 20px;
   color: #666;
 }
+
+#priceStatus {
+  font-size: 13px;
+  color: #555;
+  margin-top: 5px;
+}
 </style>
 </head>
 
@@ -132,7 +135,7 @@ footer {
 
 <label>شاپر بیگ کا سائز منتخب کریں</label>
 
-<select id="size" onchange="calculateTotal()">
+<select id="size" onchange="updatePrice()">
   <option value="Small">Small - چھوٹا</option>
   <option value="Medium">Medium - درمیانہ</option>
   <option value="Large">Large - بڑا</option>
@@ -146,8 +149,10 @@ footer {
   id="price"
   value="0"
   min="0"
-  oninput="calculateTotal()"
+  readonly
 >
+
+<div id="priceStatus">قیمت لوڈ ہو رہی ہے...</div>
 
 <label>مقدار (Quantity)</label>
 
@@ -189,11 +194,93 @@ placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></text
   شکریہ! آپ کے اعتماد کا
 </footer>
 
+<!-- Firebase -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 
-// قیمت اور مقدار کا حساب
+const firebaseConfig = {
+  apiKey: "AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",
+  authDomain: "janjua-traders.firebaseapp.com",
+  projectId: "janjua-traders",
+  storageBucket: "janjua-traders.firebasestorage.app",
+  messagingSenderId: "154904774188",
+  appId: "1:154904774188:web:1830f9d533e77dae6a7389",
+  measurementId: "G-LVDVMSPDBL"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+// سائز کے مطابق Firebase Document ID
+
+const sizeDocumentIds = {
+  "Small": "small",
+  "Medium": "medium",
+  "Large": "large",
+  "Extra Large": "extraLarge"
+};
+
+// Firebase سے قیمت حاصل کریں
+
+async function updatePrice() {
+
+  const selectedSize = document.getElementById("size").value;
+  const documentId = sizeDocumentIds[selectedSize];
+
+  const priceInput = document.getElementById("price");
+  const status = document.getElementById("priceStatus");
+
+  priceInput.value = 0;
+  status.innerText = "قیمت لوڈ ہو رہی ہے...";
+
+  calculateTotal();
+
+  try {
+
+    const doc = await db.collection("shopperBagRates")
+      .doc(documentId)
+      .get();
+
+    if (doc.exists) {
+
+      const data = doc.data();
+
+      priceInput.value = Number(data.price) || 0;
+
+      status.innerText = "Admin Panel سے تازہ قیمت حاصل ہو گئی۔";
+
+    } else {
+
+      priceInput.value = 0;
+
+      status.innerText = "اس سائز کی قیمت ابھی Admin Panel میں درج نہیں۔";
+
+    }
+
+    calculateTotal();
+
+  } catch(error) {
+
+    priceInput.value = 0;
+
+    status.innerText = "قیمت لوڈ نہیں ہوئی۔ انٹرنیٹ یا Firebase چیک کریں۔";
+
+    calculateTotal();
+
+    console.error("Price loading error:", error);
+
+  }
+
+}
+
+// کل رقم کا حساب
 
 function calculateTotal() {
+
   let price = Number(document.getElementById("price").value);
   let quantity = Number(document.getElementById("quantity").value);
 
@@ -201,6 +288,7 @@ function calculateTotal() {
 
   document.getElementById("total").innerText =
     total.toLocaleString("en-PK");
+
 }
 
 // WhatsApp آرڈر
@@ -224,7 +312,7 @@ function sendOrder() {
   }
 
   if (price <= 0 || quantity <= 0) {
-    alert("براہ کرم درست قیمت اور مقدار درج کریں۔");
+    alert("اس سائز کی قیمت ابھی مقرر نہیں کی گئی۔ براہ کرم رابطہ کریں۔");
     return;
   }
 
@@ -235,7 +323,7 @@ function sendOrder() {
 سائز: ${size}
 فی بیگ قیمت: Rs. ${price}
 مقدار: ${quantity}
-کل رقم: Rs. ${total}
+کل رقم: Rs. ${total.toLocaleString("en-PK")}
 
 کسٹمر کا نام: ${customer}
 موبائل نمبر: ${mobile}
@@ -251,9 +339,12 @@ function sendOrder() {
     "?text=" + encodeURIComponent(message);
 
   window.open(url, "_blank");
+
 }
 
-calculateTotal();
+// ویب سائٹ کھلنے پر قیمت لوڈ کریں
+
+updatePrice();
 
 </script>
 

@@ -104,6 +104,11 @@ button {
   cursor: not-allowed;
 }
 
+.print-btn {
+  background: #07569b;
+  color: white;
+}
+
 footer {
   text-align: center;
   padding: 20px;
@@ -114,6 +119,95 @@ footer {
   font-size: 14px;
   margin-top: 8px;
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* CUSTOMER RECEIPT */
+
+.receipt {
+  background: white;
+  border: 2px solid #07569b;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px solid #07569b;
+  padding-bottom: 12px;
+}
+
+.receipt-header h2 {
+  margin: 5px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-row span:last-child {
+  font-weight: bold;
+  text-align: left;
+}
+
+.receipt-total {
+  background: #e0f2fe;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: bold;
+  color: #07569b;
+}
+
+.receipt-note {
+  text-align: center;
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
+@media print {
+
+  body * {
+    visibility: hidden;
+  }
+
+  #receiptBox,
+  #receiptBox * {
+    visibility: visible;
+  }
+
+  #receiptBox {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    border: none;
+    box-shadow: none;
+  }
+
+  .print-btn {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
 }
 </style>
 </head>
@@ -128,6 +222,7 @@ footer {
 </header>
 
 <div class="container">
+
 <div class="card">
 
 <h2>🛍️ آن لائن آرڈر فارم</h2>
@@ -194,6 +289,100 @@ placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></text
 <div id="orderStatus"></div>
 
 </div>
+
+<!-- CUSTOMER RECEIPT -->
+
+<div id="receiptBox" class="receipt hidden">
+
+<div class="receipt-header">
+
+<h2>JANJUA DIGITAL MARKETING</h2>
+
+<p>آن لائن پلیٹ فارم</p>
+
+<h3>🧾 آرڈر رسید</h3>
+
+</div>
+
+<div class="receipt-row">
+<span>آرڈر نمبر</span>
+<span id="receiptOrderId"></span>
+</div>
+
+<div class="receipt-row">
+<span>آرڈر کی تاریخ</span>
+<span id="receiptDate"></span>
+</div>
+
+<div class="receipt-row">
+<span>کسٹمر کا نام</span>
+<span id="receiptCustomer"></span>
+</div>
+
+<div class="receipt-row">
+<span>موبائل نمبر</span>
+<span id="receiptMobile"></span>
+</div>
+
+<div class="receipt-row">
+<span>مکمل پتہ</span>
+<span id="receiptAddress"></span>
+</div>
+
+<div class="receipt-row">
+<span>پروڈکٹ</span>
+<span>Polyethene Shopper Bag</span>
+</div>
+
+<div class="receipt-row">
+<span>سائز</span>
+<span id="receiptSize"></span>
+</div>
+
+<div class="receipt-row">
+<span>فی بیگ قیمت</span>
+<span id="receiptPrice"></span>
+</div>
+
+<div class="receipt-row">
+<span>مقدار</span>
+<span id="receiptQuantity"></span>
+</div>
+
+<div class="receipt-row">
+<span>اضافی تفصیل</span>
+<span id="receiptDetails"></span>
+</div>
+
+<div class="receipt-total">
+کل رقم: Rs. <span id="receiptTotal"></span>
+</div>
+
+<div class="receipt-row">
+<span>آرڈر اسٹیٹس</span>
+<span id="receiptStatus">Pending</span>
+</div>
+
+<div class="receipt-note">
+
+<p>
+آپ کا آرڈر جنجوعہ ڈیجیٹل مارکیٹنگ میں موصول ہو گیا ہے۔
+</p>
+
+<p>
+آرڈر کی تصدیق کے لیے ہماری ٹیم سے رابطہ کریں۔
+</p>
+
+<strong>شکریہ! آپ کے اعتماد کا</strong>
+
+</div>
+
+<button class="print-btn" onclick="printReceipt()">
+رسید Print کریں / PDF محفوظ کریں
+</button>
+
+</div>
+
 </div>
 
 <footer>
@@ -227,7 +416,16 @@ const sizeDocumentIds = {
   "Extra Large": "extraLarge"
 };
 
-// Firebase سے قیمت حاصل کرنا
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// LOAD PRICE
 
 async function updatePrice() {
 
@@ -280,7 +478,7 @@ async function updatePrice() {
 
 }
 
-// کل رقم کا حساب
+// CALCULATE TOTAL
 
 function calculateTotal() {
 
@@ -294,7 +492,60 @@ function calculateTotal() {
 
 }
 
-// Firebase میں آرڈر محفوظ کرنا اور WhatsApp کھولنا
+// SHOW RECEIPT
+
+function showReceipt(order) {
+
+  document.getElementById("receiptOrderId").innerText =
+    order.orderId;
+
+  document.getElementById("receiptDate").innerText =
+    new Date().toLocaleString("en-PK");
+
+  document.getElementById("receiptCustomer").innerText =
+    order.customerName;
+
+  document.getElementById("receiptMobile").innerText =
+    order.mobile;
+
+  document.getElementById("receiptAddress").innerText =
+    order.address;
+
+  document.getElementById("receiptSize").innerText =
+    order.size;
+
+  document.getElementById("receiptPrice").innerText =
+    "Rs. " + Number(order.price).toLocaleString("en-PK");
+
+  document.getElementById("receiptQuantity").innerText =
+    Number(order.quantity).toLocaleString("en-PK");
+
+  document.getElementById("receiptDetails").innerText =
+    order.details || "کوئی تفصیل نہیں";
+
+  document.getElementById("receiptTotal").innerText =
+    Number(order.total).toLocaleString("en-PK");
+
+  document.getElementById("receiptStatus").innerText =
+    order.status || "Pending";
+
+  document.getElementById("receiptBox")
+    .classList.remove("hidden");
+
+  document.getElementById("receiptBox")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+// PRINT / PDF RECEIPT
+
+function printReceipt() {
+
+  window.print();
+
+}
+
+// SEND ORDER
 
 async function sendOrder() {
 
@@ -327,8 +578,6 @@ async function sendOrder() {
     return;
   }
 
-  // WhatsApp ونڈو پہلے کھولیں تاکہ Popup Block نہ ہو
-
   const whatsappWindow = window.open("about:blank", "_blank");
 
   if (!whatsappWindow) {
@@ -342,17 +591,13 @@ async function sendOrder() {
 
   try {
 
-    // منفرد آرڈر نمبر
-
     const orderRef = db.collection("orders").doc();
 
     const orderId = "JT-" +
       new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) +
       "-" + orderRef.id.slice(0, 6).toUpperCase();
 
-    // Firebase میں آرڈر محفوظ کریں
-
-    await orderRef.set({
+    const order = {
 
       orderId: orderId,
 
@@ -372,9 +617,11 @@ async function sendOrder() {
 
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
 
-    });
+    };
 
-    // WhatsApp میسج
+    await orderRef.set(order);
+
+    // WHATSAPP MESSAGE
 
     const message =
 `السلام علیکم! مجھے جنجوعہ ڈیجیٹل مارکیٹنگ سے آرڈر کرنا ہے۔
@@ -409,6 +656,10 @@ async function sendOrder() {
 
     orderBtn.innerText = "آرڈر محفوظ ہو گیا";
 
+    // SHOW CUSTOMER RECEIPT
+
+    showReceipt(order);
+
   } catch(error) {
 
     whatsappWindow.close();
@@ -427,7 +678,7 @@ async function sendOrder() {
 
 }
 
-// ویب سائٹ کھلنے پر قیمت لوڈ کریں
+// INITIAL PRICE LOAD
 
 updatePrice();
 

@@ -99,16 +99,21 @@ button {
   color: white;
 }
 
+.order-btn:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
 footer {
   text-align: center;
   padding: 20px;
   color: #666;
 }
 
-#priceStatus {
-  font-size: 13px;
-  color: #555;
-  margin-top: 5px;
+#priceStatus, #orderStatus {
+  font-size: 14px;
+  margin-top: 8px;
+  text-align: center;
 }
 </style>
 </head>
@@ -182,9 +187,11 @@ placeholder="اپنا مکمل پتہ لکھیں"></textarea>
 <textarea id="details" rows="2"
 placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></textarea>
 
-<button class="order-btn" onclick="sendOrder()">
+<button id="orderBtn" class="order-btn" onclick="sendOrder()">
   WhatsApp پر آرڈر بھیجیں
 </button>
+
+<div id="orderStatus"></div>
 
 </div>
 </div>
@@ -193,8 +200,6 @@ placeholder="رنگ، پرنٹنگ یا دوسری ضروری تفصیل"></text
   Janjua Digital Marketing<br>
   شکریہ! آپ کے اعتماد کا
 </footer>
-
-<!-- Firebase -->
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -215,8 +220,6 @@ firebase.initializeApp(firebaseConfig);
 
 const db = firebase.firestore();
 
-// سائز کے مطابق Firebase Document ID
-
 const sizeDocumentIds = {
   "Small": "small",
   "Medium": "medium",
@@ -224,7 +227,7 @@ const sizeDocumentIds = {
   "Extra Large": "extraLarge"
 };
 
-// Firebase سے قیمت حاصل کریں
+// Firebase سے قیمت حاصل کرنا
 
 async function updatePrice() {
 
@@ -251,13 +254,13 @@ async function updatePrice() {
 
       priceInput.value = Number(data.price) || 0;
 
-      status.innerText = "Admin Panel سے تازہ قیمت حاصل ہو گئی۔";
+      status.innerText = "Admin Panel سے قیمت حاصل ہو گئی۔";
 
     } else {
 
       priceInput.value = 0;
 
-      status.innerText = "اس سائز کی قیمت ابھی Admin Panel میں درج نہیں۔";
+      status.innerText = "اس سائز کی قیمت ابھی مقرر نہیں۔";
 
     }
 
@@ -267,11 +270,11 @@ async function updatePrice() {
 
     priceInput.value = 0;
 
-    status.innerText = "قیمت لوڈ نہیں ہوئی۔ انٹرنیٹ یا Firebase چیک کریں۔";
+    status.innerText = "قیمت لوڈ نہیں ہوئی۔";
 
     calculateTotal();
 
-    console.error("Price loading error:", error);
+    console.error(error);
 
   }
 
@@ -291,33 +294,92 @@ function calculateTotal() {
 
 }
 
-// WhatsApp آرڈر
+// Firebase میں آرڈر محفوظ کرنا اور WhatsApp کھولنا
 
-function sendOrder() {
+async function sendOrder() {
 
-  let size = document.getElementById("size").value;
-  let price = Number(document.getElementById("price").value);
-  let quantity = Number(document.getElementById("quantity").value);
+  const orderBtn = document.getElementById("orderBtn");
+  const orderStatus = document.getElementById("orderStatus");
 
-  let customer = document.getElementById("customer").value.trim();
-  let mobile = document.getElementById("mobile").value.trim();
-  let address = document.getElementById("address").value.trim();
-  let details = document.getElementById("details").value.trim();
+  const size = document.getElementById("size").value;
+  const price = Number(document.getElementById("price").value);
+  const quantity = Number(document.getElementById("quantity").value);
 
-  let total = price * quantity;
+  const customer = document.getElementById("customer").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  const total = price * quantity;
 
   if (!customer || !mobile || !address) {
     alert("براہ کرم نام، موبائل نمبر اور مکمل پتہ درج کریں۔");
     return;
   }
 
-  if (price <= 0 || quantity <= 0) {
-    alert("اس سائز کی قیمت ابھی مقرر نہیں کی گئی۔ براہ کرم رابطہ کریں۔");
+  if (price <= 0 || quantity <= 0 || !Number.isFinite(total)) {
+    alert("براہ کرم درست قیمت اور مقدار درج کریں۔");
     return;
   }
 
-  let message =
+  if (!Number.isInteger(quantity)) {
+    alert("مقدار پورے نمبروں میں درج کریں۔");
+    return;
+  }
+
+  // WhatsApp ونڈو پہلے کھولیں تاکہ Popup Block نہ ہو
+
+  const whatsappWindow = window.open("about:blank", "_blank");
+
+  if (!whatsappWindow) {
+    alert("براہ کرم اپنے براؤزر میں Popup کی اجازت دیں، پھر دوبارہ آرڈر کریں۔");
+    return;
+  }
+
+  orderBtn.disabled = true;
+  orderBtn.innerText = "آرڈر محفوظ ہو رہا ہے...";
+  orderStatus.innerText = "براہ کرم انتظار کریں۔";
+
+  try {
+
+    // منفرد آرڈر نمبر
+
+    const orderRef = db.collection("orders").doc();
+
+    const orderId = "JT-" +
+      new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) +
+      "-" + orderRef.id.slice(0, 6).toUpperCase();
+
+    // Firebase میں آرڈر محفوظ کریں
+
+    await orderRef.set({
+
+      orderId: orderId,
+
+      customerName: customer,
+      mobile: mobile,
+      address: address,
+      details: details,
+
+      product: "Polyethene Shopper Bag",
+      size: size,
+
+      price: price,
+      quantity: quantity,
+      total: total,
+
+      status: "Pending",
+
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+    });
+
+    // WhatsApp میسج
+
+    const message =
 `السلام علیکم! مجھے جنجوعہ ڈیجیٹل مارکیٹنگ سے آرڈر کرنا ہے۔
+
+آرڈر نمبر: ${orderId}
 
 پروڈکٹ: پولی تھین شاپر بیگ
 سائز: ${size}
@@ -330,15 +392,38 @@ function sendOrder() {
 پتہ: ${address}
 اضافی تفصیل: ${details}
 
+آرڈر اسٹیٹس: Pending
+
 براہ کرم میرا آرڈر کنفرم کریں۔
 شکریہ!`;
 
-  let whatsappNumber = "923021725639";
+    const whatsappNumber = "923021725639";
 
-  let url = "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(message);
+    const url = "https://wa.me/" + whatsappNumber +
+      "?text=" + encodeURIComponent(message);
 
-  window.open(url, "_blank");
+    whatsappWindow.location.href = url;
+
+    orderStatus.innerText =
+      "آپ کا آرڈر Firebase میں محفوظ ہو گیا۔ آرڈر نمبر: " + orderId;
+
+    orderBtn.innerText = "آرڈر محفوظ ہو گیا";
+
+  } catch(error) {
+
+    whatsappWindow.close();
+
+    console.error("Order save error:", error);
+
+    orderStatus.innerText =
+      "آرڈر محفوظ نہیں ہوا۔ براہ کرم دوبارہ کوشش کریں۔";
+
+    alert("Firebase میں آرڈر محفوظ نہیں ہوا: " + error.message);
+
+    orderBtn.disabled = false;
+    orderBtn.innerText = "WhatsApp پر آرڈر بھیجیں";
+
+  }
 
 }
 

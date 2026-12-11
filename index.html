@@ -34,7 +34,7 @@ button{background:#08734f;color:white;border:0;font-weight:bold;cursor:pointer}
 
 <div id="adminLoginBox" class="item">
 <h3>🔐 ایڈمن لاگ اِن</h3>
-<div class="notice">ریٹ لسٹ، اضافی آئٹمز اور اختیاری QR اسٹیکر مینج کریں۔</div>
+<div class="notice">ریٹ لسٹ، اضافی آئٹمز اور اختیاری چوکور گولڈن QR اسٹیکر مینج کریں۔</div>
 <input id="adminEmail" type="email" value="thanksyou0339@gmail.com" placeholder="ایڈمن ای میل">
 <input id="adminPassword" type="password" placeholder="ایڈمن پاس ورڈ">
 <button onclick="adminLogin()">ایڈمن لاگ اِن</button>
@@ -81,7 +81,7 @@ button{background:#08734f;color:white;border:0;font-weight:bold;cursor:pointer}
 <button class="secondary" onclick="clearBarcodeForm()">نیا اسٹیکر</button>
 </div>
 <div id="temporaryBarcodeList">لوڈ ہو رہا ہے...</div>
-<button class="secondary" onclick="printTemporaryBarcodes()">تمام گولڈن QR اسٹیکر پرنٹ کریں</button>
+<button class="secondary" onclick="printTemporaryBarcodes()">تمام چوکور گولڈن QR اسٹیکر پرنٹ کریں</button>
 </div>
 </div>
 
@@ -280,7 +280,7 @@ async function openBarcodePrint(items){
  if(!items||!items.length){alert("کوئی اسٹیکر آئٹم موجود نہیں۔");return}
  const w=window.open("","_blank");
  if(!w){alert("پاپ اپ کی اجازت دیں۔");return}
- w.document.write("<html><body style='font-family:Arial;text-align:center;padding:30px'>JANJUA گولڈن QR اسٹیکر تیار ہو رہے ہیں، براہ کرم انتظار کریں...</body></html>");
+ w.document.write("<html><body style='font-family:Arial;text-align:center;padding:30px'>JANJUA چوکور گولڈن QR اسٹیکر تیار ہو رہے ہیں، براہ کرم انتظار کریں...</body></html>");
  w.document.close();
  try{
   let labels="";
@@ -335,24 +335,24 @@ async function openBarcodePrint(items){
    *{box-sizing:border-box}
    body{margin:0;background:#fff;font-family:Arial,sans-serif}
    .labels{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm;justify-items:center;align-items:start}
-   .sticker{width:88mm;height:88mm;break-inside:avoid;page-break-inside:avoid;background:#fff;padding:2mm}
-   .outerFrame{width:100%;height:100%;border:1.8mm solid #c99725;border-radius:7mm;padding:2mm;display:flex;flex-direction:column;align-items:stretch;background:#fff;position:relative;overflow:hidden}
-   .brandHeader{height:16mm;min-height:16mm;background:linear-gradient(110deg,#032b16,#075b31,#032b16);border:1mm solid #d5a52d;border-radius:4mm;display:flex;align-items:center;justify-content:space-around;color:#fff;text-align:center}
+   .sticker{width:88mm;height:88mm;break-inside:avoid;page-break-inside:avoid;background:#fff;padding:0}
+   .outerFrame{width:88mm;height:88mm;border:1.6mm solid #c99725;border-radius:4mm;padding:2mm;display:flex;flex-direction:column;align-items:stretch;background:#fff;overflow:hidden}
+   .brandHeader{height:18mm;min-height:18mm;background:#03351d;border:1mm solid #d5a52d;border-radius:3mm;display:flex;align-items:center;justify-content:space-around;color:#fff;text-align:center}
    .brandWords{font-family:'Cinzel',serif;line-height:.92}
-   .janjua{font-size:22pt;font-weight:900;letter-spacing:1px}
-   .mart{font-size:12pt;color:#f2c65d;font-weight:900;letter-spacing:.5px}
-   .bag{font-size:19pt;color:#f2c65d}
-   .slogan{height:8mm;min-height:8mm;margin:1mm 8mm 0;background:linear-gradient(90deg,#d6a438,#fff0b0,#d6a438);color:#07351d;border-radius:0 0 5mm 5mm;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-   .mainArea{height:34mm;min-height:34mm;display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:1mm;align-items:center;padding:1mm 0}
+   .janjua{font-size:21pt;font-weight:900;letter-spacing:1px}
+   .mart{font-size:11pt;color:#f2c65d;font-weight:900;letter-spacing:.5px}
+   .bag{font-size:17pt;color:#f2c65d}
+   .slogan{height:9mm;min-height:9mm;margin:1mm 7mm 0;background:linear-gradient(90deg,#d6a438,#fff0b0,#d6a438);color:#07351d;border:1px solid #b9851d;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   .mainArea{height:42mm;min-height:42mm;display:grid;grid-template-columns:1fr 1.75fr 1fr;gap:1mm;align-items:center;padding:1mm 0}
    .side{height:100%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;color:#075b31;overflow:hidden}
-   .scan{font-family:'Cinzel',serif;font-weight:900;font-size:9pt;line-height:1.1}
+   .scan{font-family:'Cinzel',serif;font-weight:900;font-size:9pt;line-height:1.12}
    .sideUrdu{font-family:'Noto Nastaliq Urdu',serif;font-size:8pt;font-weight:700;line-height:1.7}
-   .qrFrame{height:100%;border:1.2mm solid #d2a02d;border-radius:4mm;padding:1mm;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+   .qrFrame{height:100%;border:1.2mm solid #d2a02d;border-radius:2mm;padding:1mm;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;background:#fff}
    .itemName{font-weight:900;color:#06351e;font-size:9pt;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-   .qr{width:24mm;height:24mm;object-fit:contain;display:block}
+   .qr{width:32mm;height:32mm;object-fit:contain;display:block}
    .scanCaption{font-family:'Noto Nastaliq Urdu',serif;color:#075b31;font-weight:700;font-size:7pt;line-height:1.2}
-   .priceRibbon{height:9mm;min-height:9mm;margin:0 5mm;background:linear-gradient(90deg,#c99523,#ffeb9b,#c99523);border:1mm solid #9c7019;border-radius:3mm;text-align:center;color:#06351e;font-weight:900;font-size:16pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-   .bottomRibbon{height:7mm;min-height:7mm;margin:1mm 3mm 0;background:#04351d;color:#fff;border:1px solid #d4a331;border-radius:2mm;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   .priceRibbon{height:10mm;min-height:10mm;margin:0 4mm;background:linear-gradient(90deg,#c99523,#ffeb9b,#c99523);border:1mm solid #9c7019;border-radius:2mm;text-align:center;color:#06351e;font-weight:900;font-size:16pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   .bottomRibbon{height:8mm;min-height:8mm;margin:1mm 2mm 0;background:#04351d;color:#fff;border:1px solid #d4a331;border-radius:1mm;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
    @media print{body{margin:0}.labels{gap:5mm}}
   </style></head><body><div class="labels">${labels}</div>
   <script>window.onload=()=>setTimeout(()=>window.print(),1000);<\/script>

@@ -34,7 +34,7 @@ button{background:#08734f;color:white;border:0;font-weight:bold;cursor:pointer}
 
 <div id="adminLoginBox" class="item">
 <h3>🔐 ایڈمن لاگ اِن</h3>
-<div class="notice">ریٹ لسٹ، اضافی آئٹمز اور اختیاری بارکوڈ اسٹیکر مینج کریں۔</div>
+<div class="notice">ریٹ لسٹ، اضافی آئٹمز اور اختیاری QR اسٹیکر مینج کریں۔</div>
 <input id="adminEmail" type="email" value="thanksyou0339@gmail.com" placeholder="ایڈمن ای میل">
 <input id="adminPassword" type="password" placeholder="ایڈمن پاس ورڈ">
 <button onclick="adminLogin()">ایڈمن لاگ اِن</button>
@@ -70,8 +70,8 @@ button{background:#08734f;color:white;border:0;font-weight:bold;cursor:pointer}
 </div>
 
 <div class="admin-section">
-<h3>🏷️ اختیاری / عارضی گول QR اسٹیکر</h3>
-<p class="small">یہ آئٹم صرف اسٹیکر کے لیے ہے، کسٹمر آرڈر یا شاپر ریٹ میں شامل نہیں ہوگی۔ پرنٹ کے وقت تازہ دستیاب ایکسچینج ریٹ سے ڈالر قیمت بنے گی۔</p>
+<h3>🏷️ JANJUA GOLDEN QR STICKER</h3>
+<p class="small">یہ آئٹم صرف خوبصورت چوکور QR اسٹیکر کے لیے ہے۔ اس میں اصلی اسکین ہونے والا QR کوڈ اور صرف پاکستانی روپے کی قیمت ہوگی۔</p>
 <input id="barcodeEditId" type="hidden">
 <input id="tempBarcodeName" placeholder="آئٹم کا نام">
 <input id="tempBarcodeDescription" placeholder="تفصیل (اختیاری)">
@@ -81,7 +81,7 @@ button{background:#08734f;color:white;border:0;font-weight:bold;cursor:pointer}
 <button class="secondary" onclick="clearBarcodeForm()">نیا اسٹیکر</button>
 </div>
 <div id="temporaryBarcodeList">لوڈ ہو رہا ہے...</div>
-<button class="secondary" onclick="printTemporaryBarcodes()">تمام گول QR اسٹیکر پرنٹ کریں</button>
+<button class="secondary" onclick="printTemporaryBarcodes()">تمام گولڈن QR اسٹیکر پرنٹ کریں</button>
 </div>
 </div>
 
@@ -273,87 +273,95 @@ function blobToDataURL(blob){
   const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
  });
 }
+
+/* JANJUA GOLDEN SQUARE QR STICKER — PKR ONLY */
 async function openBarcodePrint(items){
  if(typeof QRCodeStyling==="undefined"){alert("QR کوڈ لائبریری لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔");return}
  if(!items||!items.length){alert("کوئی اسٹیکر آئٹم موجود نہیں۔");return}
  const w=window.open("","_blank");
  if(!w){alert("پاپ اپ کی اجازت دیں۔");return}
- w.document.write("<html><body style='font-family:Arial;text-align:center'>گول QR اسٹیکر تیار ہو رہے ہیں، براہ کرم انتظار کریں...</body></html>");
+ w.document.write("<html><body style='font-family:Arial;text-align:center;padding:30px'>JANJUA گولڈن QR اسٹیکر تیار ہو رہے ہیں، براہ کرم انتظار کریں...</body></html>");
  w.document.close();
  try{
-  const response=await fetch("https://open.er-api.com/v6/latest/PKR");
-  if(!response.ok)throw new Error("Exchange rate unavailable");
-  const exchange=await response.json();
-  const usdRate=Number(exchange.rates&&exchange.rates.USD);
-  if(!usdRate||!Number.isFinite(usdRate))throw new Error("Invalid USD rate");
   let labels="";
   for(const p of items){
    const hasPrice=p.price!==""&&p.price!=null;
    const pkr=hasPrice?money(p.price):null;
-   const usd=hasPrice?(pkr*usdRate).toFixed(4):null;
    const qrData=[
     "JANJUA DIGITAL MART",
     "ID: JDM-TEMP-"+p.id,
     "Item: "+p.name,
     "Description: "+(p.description||""),
-    "PKR: "+(pkr===null?"N/A":pkr),
-    "USD: "+(usd===null?"N/A":usd)
+    "Price PKR: "+(pkr===null?"Not listed":pkr)
    ].join("\n");
    const qr=new QRCodeStyling({
-    width:420,height:420,type:"svg",data:qrData,
-    qrOptions:{errorCorrectionLevel:"H"},
-    dotsOptions:{color:"#075b43",type:"rounded"},
-    cornersSquareOptions:{color:"#075b43",type:"extra-rounded"},
-    cornersDotOptions:{color:"#075b43",type:"dot"},
+    width:600,height:600,type:"svg",data:qrData,
+    qrOptions:{errorCorrectionLevel:"Q"},
+    dotsOptions:{color:"#071f13",type:"square"},
+    cornersSquareOptions:{color:"#075b43",type:"square"},
+    cornersDotOptions:{color:"#075b43",type:"square"},
     backgroundOptions:{color:"#ffffff"}
    });
    const blob=await qr.getRawData("png");
    const qrImage=await blobToDataURL(blob);
    labels+=`
-   <div class="sticker">
-    <div class="side left">
-     <span>JANJUA DIGITAL MART</span><span>JANJUA DIGITAL MART</span><span>JANJUA DIGITAL MART</span>
+   <section class="sticker">
+    <div class="outerFrame">
+     <header class="brandHeader">
+      <div class="bag">🛍</div>
+      <div class="brandWords"><div class="janjua">JANJUA</div><div class="mart">DIGITAL MART</div></div>
+      <div class="bag">🛍</div>
+     </header>
+     <div class="slogan">اعتماد • معیار • بہترین خدمت</div>
+     <main class="mainArea">
+      <aside class="side leftSide"><div class="scan">SCAN &amp;<br>DISCOVER</div><div class="sideUrdu">جانیے<br>اور دریافت کریں</div></aside>
+      <div class="qrFrame">
+       <div class="itemName">${safeText(p.name)}</div>
+       <img class="qr" src="${qrImage}" alt="اصل اسکین ہونے والا QR کوڈ">
+       <div class="scanCaption">اسکین کریں</div>
+      </div>
+      <aside class="side rightSide"><div class="sideUrdu">معیاری<br>خریداری</div><div class="sideUrdu">بہترین<br>پسند</div></aside>
+     </main>
+     <div class="priceRibbon">${hasPrice?`قیمت: Rs. ${pkr}`:"قیمت درج نہیں"}</div>
+     <footer class="bottomRibbon">آپ کا اعتماد، ہماری پہچان</footer>
     </div>
-    <div class="center">
-     <div class="topBrand">JANJUA DIGITAL MART</div>
-     <div class="itemName">${safeText(p.name)}</div>
-     <img class="qr" src="${qrImage}" alt="QR Code">
-     <div class="pricePanel">
-      ${hasPrice?`<div class="pkr">Rs. ${pkr}</div><div class="usd">$ ${usd}</div>`:`<div class="pkr">قیمت درج نہیں</div>`}
-     </div>
-     <div class="bottomBrand">JANJUA DIGITAL MART</div>
-    </div>
-    <div class="side right">
-     <span>JANJUA DIGITAL MART</span><span>JANJUA DIGITAL MART</span><span>JANJUA DIGITAL MART</span>
-    </div>
-   </div>`;
+   </section>`;
   }
   w.document.open();
-  w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>Janjua Round QR Stickers</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+  w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>JANJUA GOLDEN QR STICKERS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet">
   <style>
    @page{size:A4;margin:7mm}
    *{box-sizing:border-box}
-   body{margin:0;font-family:Arial,sans-serif}
-   .labels{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;justify-items:center}
-   .sticker{width:60mm;height:60mm;border:2px solid #075b43;border-radius:50%;position:relative;overflow:hidden;display:grid;grid-template-columns:8mm 1fr 8mm;align-items:center;background:#fff;break-inside:avoid;page-break-inside:avoid;padding:3mm}
-   .center{min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1mm}
-   .side{height:90%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;overflow:hidden;color:#075b43;font-family:'Cinzel Decorative',serif;font-size:6px;font-weight:900;line-height:1.15;writing-mode:vertical-rl;white-space:nowrap}
-   .left{transform:rotate(180deg)}.right{transform:none}
-   .topBrand,.bottomBrand{color:#075b43;font-family:'Cinzel Decorative',serif;font-weight:900;font-size:7px;line-height:1.1}
-   .itemName{font-weight:bold;font-size:9px;max-width:100%;overflow-wrap:anywhere}
-   .qr{width:24mm;height:24mm;object-fit:contain}
-   .pricePanel{background:#fff;border:1px solid #075b43;border-radius:10px;padding:1px 5px;line-height:1.15}
-   .pkr{font-size:11px;font-weight:bold;color:#075b43}.usd{font-size:9px;font-weight:bold;color:#222}
-   .bottomBrand{font-size:6px}
-   @media print{body{margin:0}}
+   body{margin:0;background:#fff;font-family:Arial,sans-serif}
+   .labels{display:grid;grid-template-columns:repeat(2,1fr);gap:6mm;justify-items:center;align-items:start}
+   .sticker{width:88mm;height:88mm;break-inside:avoid;page-break-inside:avoid;background:#fff;padding:2mm}
+   .outerFrame{width:100%;height:100%;border:1.8mm solid #c99725;border-radius:7mm;padding:2mm;display:flex;flex-direction:column;align-items:stretch;background:#fff;position:relative;overflow:hidden}
+   .brandHeader{height:16mm;min-height:16mm;background:linear-gradient(110deg,#032b16,#075b31,#032b16);border:1mm solid #d5a52d;border-radius:4mm;display:flex;align-items:center;justify-content:space-around;color:#fff;text-align:center}
+   .brandWords{font-family:'Cinzel',serif;line-height:.92}
+   .janjua{font-size:22pt;font-weight:900;letter-spacing:1px}
+   .mart{font-size:12pt;color:#f2c65d;font-weight:900;letter-spacing:.5px}
+   .bag{font-size:19pt;color:#f2c65d}
+   .slogan{height:8mm;min-height:8mm;margin:1mm 8mm 0;background:linear-gradient(90deg,#d6a438,#fff0b0,#d6a438);color:#07351d;border-radius:0 0 5mm 5mm;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   .mainArea{height:34mm;min-height:34mm;display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:1mm;align-items:center;padding:1mm 0}
+   .side{height:100%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;color:#075b31;overflow:hidden}
+   .scan{font-family:'Cinzel',serif;font-weight:900;font-size:9pt;line-height:1.1}
+   .sideUrdu{font-family:'Noto Nastaliq Urdu',serif;font-size:8pt;font-weight:700;line-height:1.7}
+   .qrFrame{height:100%;border:1.2mm solid #d2a02d;border-radius:4mm;padding:1mm;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+   .itemName{font-weight:900;color:#06351e;font-size:9pt;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+   .qr{width:24mm;height:24mm;object-fit:contain;display:block}
+   .scanCaption{font-family:'Noto Nastaliq Urdu',serif;color:#075b31;font-weight:700;font-size:7pt;line-height:1.2}
+   .priceRibbon{height:9mm;min-height:9mm;margin:0 5mm;background:linear-gradient(90deg,#c99523,#ffeb9b,#c99523);border:1mm solid #9c7019;border-radius:3mm;text-align:center;color:#06351e;font-weight:900;font-size:16pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   .bottomRibbon{height:7mm;min-height:7mm;margin:1mm 3mm 0;background:#04351d;color:#fff;border:1px solid #d4a331;border-radius:2mm;text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+   @media print{body{margin:0}.labels{gap:5mm}}
   </style></head><body><div class="labels">${labels}</div>
-  <script>window.onload=()=>setTimeout(()=>window.print(),900);<\/script>
+  <script>window.onload=()=>setTimeout(()=>window.print(),1000);<\/script>
   </body></html>`);
   w.document.close();
  }catch(e){
   w.close();
-  alert("ڈالر ریٹ یا QR کوڈ حاصل نہیں ہوسکا۔ انٹرنیٹ چیک کرکے دوبارہ پرنٹ کریں۔");
+  alert("QR اسٹیکر تیار نہیں ہوسکا۔ انٹرنیٹ چیک کرکے دوبارہ کوشش کریں۔");
+  console.error(e);
  }
 }
 

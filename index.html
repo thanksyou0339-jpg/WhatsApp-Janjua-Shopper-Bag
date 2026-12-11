@@ -25,6 +25,19 @@ button{background:#08734f;color:white;border:0;cursor:pointer;font-weight:bold}b
 <div class="container">
 <h2>JANJUA DIGITAL MART</h2><p style="text-align:center">Your Online Shopping Destination</p>
 
+<div id="adminLoginBox" class="item">
+<h3>🔐 ایڈمن لاگ اِن</h3>
+<div class="notice">اسٹاک مینجمنٹ کھولنے کے لیے صرف مجاز ایڈمن لاگ اِن کریں۔ کسٹمر آرڈر فارم لاگ اِن کے بغیر بھی استعمال ہو سکتا ہے۔</div>
+<input id="adminEmail" type="email" placeholder="ایڈمن ای میل" value="thanksyou0339@gmail.com" autocomplete="username">
+<input id="adminPassword" type="password" placeholder="ایڈمن پاس ورڈ" autocomplete="current-password">
+<button type="button" onclick="adminLogin()">ایڈمن لاگ اِن کریں</button>
+<p id="adminLoginMessage" class="small"></p>
+</div>
+<div id="stockAdminArea" style="display:none">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<p id="adminWelcome" style="flex:1;margin:8px 0;font-weight:bold;color:#075b43">ایڈمن لاگ اِن ہے</p>
+<button type="button" class="danger" style="width:auto;padding:10px 16px" onclick="adminLogout()">لاگ آؤٹ</button>
+</div>
 <h3>📦 اسٹاک مینجمنٹ</h3>
 <div class="notice">یہاں نیا سامان درج کریں، خریداری پر اسٹاک بڑھائیں اور فروخت پر اسٹاک کم کریں۔ اسٹاک ڈیٹا Firebase Firestore میں محفوظ ہوگا۔</div>
 <div class="item">
@@ -59,6 +72,7 @@ button{background:#08734f;color:white;border:0;cursor:pointer;font-weight:bold}b
 <div id="stockList"><p>اسٹاک لوڈ ہو رہا ہے...</p></div>
 <div class="total">موجودہ اسٹاک کی خریداری مالیت: Rs. <span id="stockValue">0</span></div>
 
+</div>
 <h3>کسٹمر کی معلومات</h3>
 <input id="customerName" placeholder="کسٹمر کا نام" required>
 <input id="mobile" placeholder="موبائل / واٹس ایپ نمبر" required>
@@ -93,11 +107,35 @@ button{background:#08734f;color:white;border:0;cursor:pointer;font-weight:bold}b
 
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",authDomain:"janjua-traders.firebaseapp.com",projectId:"janjua-traders",storageBucket:"janjua-traders.firebasestorage.app",messagingSenderId:"154904774188",appId:"1:154904774188:web:1830f9d533e77dae6a7389",measurementId:"G-LVDVMSPDBL"};
-firebase.initializeApp(firebaseConfig);const db=firebase.firestore();const WHATSAPP_NUMBER="923021725639";
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore();const auth=firebase.auth();const WHATSAPP_NUMBER="923021725639";
+const ADMIN_EMAIL="thanksyou0339@gmail.com";
+async function adminLogin(){
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+ const password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("adminLoginMessage");
+ if(email!==ADMIN_EMAIL){msg.textContent="صرف مقررہ ایڈمن ای میل سے لاگ اِن ہو سکتا ہے۔";msg.style.color="red";return}
+ if(!password){msg.textContent="پاس ورڈ درج کریں۔";msg.style.color="red";return}
+ msg.textContent="لاگ اِن ہو رہا ہے...";msg.style.color="#555";
+ try{await auth.signInWithEmailAndPassword(email,password);msg.textContent="لاگ اِن کامیاب۔";msg.style.color="green"}
+ catch(e){console.error(e);msg.textContent="لاگ اِن ناکام۔ ای میل/پاس ورڈ یا Firebase Authentication چیک کریں۔";msg.style.color="red"}
+}
+async function adminLogout(){try{await auth.signOut()}catch(e){console.error(e)}}
+auth.onAuthStateChanged(async user=>{
+ const loginBox=document.getElementById("adminLoginBox"),adminArea=document.getElementById("stockAdminArea");
+ if(user&&String(user.email||"").toLowerCase()===ADMIN_EMAIL){
+  loginBox.style.display="none";adminArea.style.display="block";
+  document.getElementById("adminWelcome").textContent="ایڈمن لاگ اِن: "+user.email;
+  await loadStock();
+ }else{
+  adminArea.style.display="none";loginBox.style.display="block";
+  if(user){await auth.signOut()}
+ }
+});
 const fixedSizes=[{id:"small",name:"پاؤ کلو شاپر",size:"7×9 انچ"},{id:"medium",name:"آدھا کلو شاپر",size:"8×11 انچ"},{id:"large",name:"ایک کلو شاپر",size:"10×13 انچ"},{id:"extraLarge",name:"دو کلو شاپر",size:"12×15 انچ"}];
 let fixedRates={},extraCatalog=[],currentOrder=null,cameraScanner=null,lastCameraCode="",lastCameraTime=0,stockCatalog=[];
 function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
@@ -132,7 +170,7 @@ async function addPurchaseStock(){const code=document.getElementById("purchaseBa
 async function deductSaleStock(){const code=document.getElementById("saleBarcode").value.trim(),qty=money(document.getElementById("saleQty").value),p=findStockByBarcode(code);if(!p){alert("بارکوڈ والا پروڈکٹ نہیں ملا۔");return}if(qty<1){alert("فروخت کی مقدار درج کریں۔");return}if(money(p.quantity)<qty){alert("اسٹاک کم ہے۔ موجودہ مقدار: "+p.quantity);return}try{const newQty=money(p.quantity)-qty;await db.collection("inventoryProducts").doc(p.id).update({quantity:newQty,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("stockTransactions").add({type:"sale",productId:p.id,productName:p.name,quantity:qty,sellPrice:money(p.sellPrice),buyPrice:money(p.buyPrice),profit:qty*(money(p.sellPrice)-money(p.buyPrice)),createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById("saleBarcode").value="";document.getElementById("saleQty").value="";alert("فروخت درج ہوگئی، اسٹاک کم ہوگیا۔");await loadStock()}catch(e){console.error(e);alert("فروخت محفوظ نہیں ہوئی۔")}}
 async function deleteStockProduct(id){if(!confirm("کیا واقعی یہ پروڈکٹ حذف کرنا چاہتے ہیں؟"))return;try{await db.collection("inventoryProducts").doc(id).delete();await loadStock();alert("پروڈکٹ حذف ہوگئی۔")}catch(e){console.error(e);alert("حذف نہیں ہو سکی۔")}}
 ["purchaseBarcode","saleBarcode","stockBarcode"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(id==="purchaseBarcode")addPurchaseStock();else if(id==="saleBarcode")deductSaleStock();else document.getElementById("stockBuyPrice").focus()}}));
-loadFixedRates();loadExtraItems();loadStock();
+loadFixedRates();loadExtraItems();
 </script>
 </body>
 </html>

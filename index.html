@@ -3,34 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Janjua Digital Mart - Order</title>
+<title>Janjua Digital Mart - Order & Stock</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f3f5f7;margin:0;padding:15px;color:#222}
-.container{max-width:650px;margin:auto;background:white;padding:18px;border-radius:12px;box-shadow:0 2px 12px #0001}
-h2{text-align:center;color:#075b43;margin-top:5px}
-h3{color:#075b43;border-bottom:1px solid #ddd;padding-bottom:8px}
-input,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
-textarea{min-height:75px}
-.item{border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0;background:#fafafa}
-.item-title{font-weight:bold;font-size:17px}
-.item-info{color:#555;font-size:14px;margin:6px 0}
-.item input{max-width:130px}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f5f7;margin:0;padding:15px;color:#222}
+.container{max-width:720px;margin:auto;background:white;padding:18px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h2{text-align:center;color:#075b43;margin-top:5px}h3{color:#075b43;border-bottom:1px solid #ddd;padding-bottom:8px}
+input,textarea,button,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+textarea{min-height:75px}.item{border:1px solid #ddd;border-radius:9px;padding:12px;margin:10px 0;background:#fafafa}
+.item-title{font-weight:bold;font-size:17px}.item-info{color:#555;font-size:14px;margin:6px 0}.item input{max-width:150px}
 .total{background:#e8f5ee;padding:14px;border-radius:8px;font-size:20px;font-weight:bold;text-align:center;margin-top:15px}
-button{background:#08734f;color:white;border:0;cursor:pointer;font-weight:bold}
-button:disabled{background:#999}
-.secondary{background:#1769aa}
-#receipt{display:none;background:white;padding:15px;margin-top:15px;border:1px dashed #777}
-.receipt-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding:8px 0}
-.small{font-size:13px;color:#555}
-.scan-status{font-weight:bold;margin:8px 0}
+button{background:#08734f;color:white;border:0;cursor:pointer;font-weight:bold}button:disabled{background:#999}
+.secondary{background:#1769aa}.danger{background:#a83232}.notice{background:#fff5d6;padding:10px;border-radius:7px;font-size:14px}
+#receipt{display:none;background:white;padding:15px;margin-top:15px;border:1px dashed #777}.receipt-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding:8px 0}
+.small{font-size:13px;color:#555}.scan-status{font-weight:bold;margin:8px 0}
+.stock-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stock-row button{grid-column:1/-1}
+@media(max-width:480px){.stock-row{grid-template-columns:1fr}}
 @media print{body{background:white;padding:0}.container{box-shadow:none;max-width:100%}body *{visibility:hidden}#receipt,#receipt *{visibility:visible}#receipt{display:block!important;position:absolute;top:0;right:0;width:100%;border:0}}
 </style>
 </head>
 <body>
 <div class="container">
-<h2>JANJUA DIGITAL MART</h2>
-<p style="text-align:center">Your Online Shopping Destination</p>
+<h2>JANJUA DIGITAL MART</h2><p style="text-align:center">Your Online Shopping Destination</p>
+
+<h3>📦 اسٹاک مینجمنٹ</h3>
+<div class="notice">یہاں نیا سامان درج کریں، خریداری پر اسٹاک بڑھائیں اور فروخت پر اسٹاک کم کریں۔ اسٹاک ڈیٹا Firebase Firestore میں محفوظ ہوگا۔</div>
+<div class="item">
+<h3>نیا اسٹاک آئٹم / پروڈکٹ</h3>
+<input id="stockName" placeholder="سامان / پروڈکٹ کا نام">
+<input id="stockBarcode" placeholder="بارکوڈ (اختیاری، اسکین بھی کریں)" autocomplete="off">
+<div class="stock-row">
+<input id="stockBuyPrice" type="number" min="0" placeholder="خریداری ریٹ">
+<input id="stockSellPrice" type="number" min="0" placeholder="فروخت ریٹ">
+<input id="stockOpeningQty" type="number" min="0" placeholder="ابتدائی مقدار">
+<input id="stockLowLimit" type="number" min="0" placeholder="کم اسٹاک وارننگ حد (مثلاً 5)">
+</div>
+<button type="button" onclick="addStockProduct()">پروڈکٹ محفوظ کریں</button>
+</div>
+<div class="item">
+<h3>خریداری / اسٹاک میں اضافہ</h3>
+<input id="purchaseBarcode" placeholder="بارکوڈ اسکین یا درج کریں" autocomplete="off">
+<input id="purchaseQty" type="number" min="1" placeholder="خریداری کی مقدار">
+<input id="purchaseCost" type="number" min="0" placeholder="فی عدد خریداری ریٹ (اختیاری)">
+<button type="button" class="secondary" onclick="addPurchaseStock()">خریداری محفوظ کریں اور اسٹاک بڑھائیں</button>
+<p class="small">USB اسکینر سے بارکوڈ اسکین کرنے پر Enter دبائیں، یا بٹن دبائیں۔</p>
+</div>
+<div class="item">
+<h3>فروخت / اسٹاک میں کمی</h3>
+<input id="saleBarcode" placeholder="بارکوڈ اسکین یا درج کریں" autocomplete="off">
+<input id="saleQty" type="number" min="1" placeholder="فروخت کی مقدار">
+<button type="button" class="danger" onclick="deductSaleStock()">فروخت محفوظ کریں اور اسٹاک کم کریں</button>
+</div>
+<h3>اسٹاک لسٹ / رپورٹ</h3>
+<input id="stockSearch" placeholder="نام یا بارکوڈ سے اسٹاک تلاش کریں" oninput="renderStockList()">
+<button type="button" class="secondary" onclick="loadStock()">اسٹاک ریفریش کریں</button>
+<div id="stockList"><p>اسٹاک لوڈ ہو رہا ہے...</p></div>
+<div class="total">موجودہ اسٹاک کی خریداری مالیت: Rs. <span id="stockValue">0</span></div>
 
 <h3>کسٹمر کی معلومات</h3>
 <input id="customerName" placeholder="کسٹمر کا نام" required>
@@ -40,308 +67,72 @@ button:disabled{background:#999}
 
 <h3>بارکوڈ اسکینر / Barcode Scanner</h3>
 <div class="item">
-  <label>بارکوڈ اسکین کریں (USB اسکینر بھی یہاں کام کرے گا):</label>
-  <input id="barcodeInput" type="text" placeholder="بارکوڈ اسکین کریں یا کوڈ درج کریں" autocomplete="off">
-  <button type="button" onclick="scanBarcode()">پروڈکٹ اسکین / شامل کریں</button>
-  <button type="button" class="secondary" onclick="startCameraScanner()">موبائل کیمرہ اسکینر کھولیں</button>
-  <button type="button" onclick="stopCameraScanner()" style="background:#777">کیمرہ بند کریں</button>
-  <div id="cameraScanner" style="width:100%;margin-top:10px"></div>
-  <p id="scanMessage" class="scan-status"></p>
-  <p class="small">USB اسکینر: اسکینر کو موبائل/کمپیوٹر سے منسلک کریں، اس خانے میں کلک کریں اور بارکوڈ اسکین کریں۔ عموماً اسکینر Enter بھیجتا ہے، جس سے آئٹم خود شامل ہو جاتا ہے۔</p>
+<label>بارکوڈ اسکین کریں (USB اسکینر بھی یہاں کام کرے گا):</label>
+<input id="barcodeInput" type="text" placeholder="بارکوڈ اسکین کریں یا کوڈ درج کریں" autocomplete="off">
+<button type="button" onclick="scanBarcode()">پروڈکٹ اسکین / شامل کریں</button>
+<button type="button" class="secondary" onclick="startCameraScanner()">موبائل کیمرہ اسکینر کھولیں</button>
+<button type="button" onclick="stopCameraScanner()" style="background:#777">کیمرہ بند کریں</button>
+<div id="cameraScanner" style="width:100%;margin-top:10px"></div><p id="scanMessage" class="scan-status"></p>
+<p class="small">اس آرڈر فارم کے شاپر سائز اور اضافی آئٹمز کے بارکوڈ استعمال ہوتے ہیں۔</p>
 </div>
-
 <h3>بارکوڈ اسٹیکر پرنٹنگ</h3>
-<div class="item">
-  <p>موجودہ شاپر سائز اور اضافی آئٹمز کے بارکوڈ اسٹیکر پرنٹ کریں۔</p>
-  <button type="button" onclick="printAllBarcodes()">تمام بارکوڈ اسٹیکر پرنٹ کریں</button>
-  <p class="small">عام پرنٹر کے لیے A4 چپکنے والی اسٹیکر شیٹ استعمال کریں۔ پرنٹر ڈائیلاگ میں کاغذ کا سائز A4 منتخب کریں۔</p>
-</div>
-
-<h3>شاپر کے سائز اور ریٹ</h3>
-<div id="fixedItems"><p>ریٹ لوڈ ہو رہے ہیں...</p></div>
-<h3>اضافی آئٹمز</h3>
-<div id="extraItems"><p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p></div>
-
+<div class="item"><p>موجودہ شاپر سائز اور اضافی آئٹمز کے بارکوڈ اسٹیکر پرنٹ کریں۔</p>
+<button type="button" onclick="printAllBarcodes()">تمام بارکوڈ اسٹیکر پرنٹ کریں</button>
+<p class="small">A4 چپکنے والی اسٹیکر شیٹ استعمال کریں۔</p></div>
+<h3>شاپر کے سائز اور ریٹ</h3><div id="fixedItems"><p>ریٹ لوڈ ہو رہے ہیں...</p></div>
+<h3>اضافی آئٹمز</h3><div id="extraItems"><p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p></div>
 <div class="total">کل رقم: Rs. <span id="grandTotal">0</span></div>
 <button id="orderBtn" onclick="placeOrder()">آرڈر جمع کروائیں</button>
 
-<div id="receipt">
-  <h2>JANJUA DIGITAL MART</h2>
-  <h3>آرڈر رسید</h3>
-  <p><b>آرڈر نمبر:</b> <span id="rOrderId"></span></p>
-  <p><b>نام:</b> <span id="rName"></span></p>
-  <p><b>موبائل:</b> <span id="rMobile"></span></p>
-  <p><b>پتہ:</b> <span id="rAddress"></span></p>
-  <hr><div id="receiptItems"></div>
-  <div class="total">کل رقم: Rs. <span id="rTotal"></span></div>
-  <p class="small">آپ کا آرڈر JANJUA DIGITAL MART کے ذریعے پراسیس کیا جائے گا۔</p>
-  <p class="small">آرڈر کی تصدیق اور مزید معلومات کے لیے ہم آپ سے رابطہ کریں گے۔</p>
-  <button class="secondary" onclick="window.print()">رسید پرنٹ / PDF</button>
-  <button onclick="sendWhatsApp()">واٹس ایپ پر آرڈر بھیجیں</button>
-</div>
-</div>
+<div id="receipt"><h2>JANJUA DIGITAL MART</h2><h3>آرڈر رسید</h3>
+<p><b>آرڈر نمبر:</b> <span id="rOrderId"></span></p><p><b>نام:</b> <span id="rName"></span></p><p><b>موبائل:</b> <span id="rMobile"></span></p><p><b>پتہ:</b> <span id="rAddress"></span></p>
+<hr><div id="receiptItems"></div><div class="total">کل رقم: Rs. <span id="rTotal"></span></div>
+<p class="small">آپ کا آرڈر JANJUA DIGITAL MART کے ذریعے پراسیس کیا جائے گا۔</p><p class="small">آرڈر کی تصدیق اور مزید معلومات کے لیے ہم آپ سے رابطہ کریں گے۔</p>
+<button class="secondary" onclick="window.print()">رسید پرنٹ / PDF</button><button onclick="sendWhatsApp()">واٹس ایپ پر آرڈر بھیجیں</button>
+</div></div>
 
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
-
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",
-  authDomain: "janjua-traders.firebaseapp.com",
-  projectId: "janjua-traders",
-  storageBucket: "janjua-traders.firebasestorage.app",
-  messagingSenderId: "154904774188",
-  appId: "1:154904774188:web:1830f9d533e77dae6a7389",
-  measurementId: "G-LVDVMSPDBL"
-};
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-const WHATSAPP_NUMBER = "923021725639";
-
-const fixedSizes = [
-  {id:"small",name:"پاؤ کلو شاپر",size:"7×9 انچ"},
-  {id:"medium",name:"آدھا کلو شاپر",size:"8×11 انچ"},
-  {id:"large",name:"ایک کلو شاپر",size:"10×13 انچ"},
-  {id:"extraLarge",name:"دو کلو شاپر",size:"12×15 انچ"}
-];
-
-let fixedRates = {};
-let extraCatalog = [];
-let currentOrder = null;
-let cameraScanner = null;
-let lastCameraCode = "";
-let lastCameraTime = 0;
-
-function safeText(value){
-  return String(value ?? "").replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
-  });
-}
+const firebaseConfig={apiKey:"AIzaSyA8_4ArKXAdfKWZ5mi5DaT9qiayL3h_Yzw",authDomain:"janjua-traders.firebaseapp.com",projectId:"janjua-traders",storageBucket:"janjua-traders.firebasestorage.app",messagingSenderId:"154904774188",appId:"1:154904774188:web:1830f9d533e77dae6a7389",measurementId:"G-LVDVMSPDBL"};
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore();const WHATSAPP_NUMBER="923021725639";
+const fixedSizes=[{id:"small",name:"پاؤ کلو شاپر",size:"7×9 انچ"},{id:"medium",name:"آدھا کلو شاپر",size:"8×11 انچ"},{id:"large",name:"ایک کلو شاپر",size:"10×13 انچ"},{id:"extraLarge",name:"دو کلو شاپر",size:"12×15 انچ"}];
+let fixedRates={},extraCatalog=[],currentOrder=null,cameraScanner=null,lastCameraCode="",lastCameraTime=0,stockCatalog=[];
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function money(value){return Math.round(Number(value)||0)}
-
-async function loadFixedRates(){
-  const box=document.getElementById("fixedItems");
-  box.innerHTML="";
-  for(const item of fixedSizes){
-    let rate=0;
-    try{
-      const doc=await db.collection("shopperBagRates").doc(item.id).get();
-      if(doc.exists){const data=doc.data();rate=money(data.price??data.rate??data.amount??0)}
-    }catch(error){console.error("Rate loading error:",error)}
-    fixedRates[item.id]=rate;
-    const div=document.createElement("div");
-    div.className="item";
-    div.innerHTML=`
-      <div class="item-title">${safeText(item.name)}</div>
-      <div class="item-info">سائز: ${safeText(item.size)}</div>
-      <div class="item-info">فی عدد ریٹ: Rs. ${rate}</div>
-      <label>تعداد:</label>
-      <input type="number" min="0" step="1" value="0" id="qty_${item.id}" oninput="calculateTotal()">
-      <div class="item-info">بارکوڈ: ${safeText(barcodeForFixed(item.id))}</div>`;
-    box.appendChild(div);
-  }
-  calculateTotal();
-}
-
-async function loadExtraItems(){
-  const box=document.getElementById("extraItems");
-  box.innerHTML="<p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p>";
-  try{
-    const snapshot=await db.collection("shopperBagItems").get();
-    extraCatalog=[];
-    snapshot.forEach(doc=>{
-      const data=doc.data();
-      if(data.active===false)return;
-      extraCatalog.push({id:doc.id,name:data.name||"اضافی آئٹم",size:data.size||data.description||"",price:money(data.price??data.rate??0),unit:data.unit||"عدد"});
-    });
-    extraCatalog.sort((a,b)=>a.name.localeCompare(b.name));
-    box.innerHTML="";
-    if(extraCatalog.length===0){box.innerHTML="<p>فی الحال کوئی اضافی آئٹم موجود نہیں۔</p>";calculateTotal();return}
-    extraCatalog.forEach(item=>{
-      const div=document.createElement("div");
-      div.className="item";
-      div.innerHTML=`
-        <div class="item-title">${safeText(item.name)}</div>
-        <div class="item-info">تفصیل / سائز: ${safeText(item.size||"درج نہیں")}</div>
-        <div class="item-info">فی ${safeText(item.unit)} ریٹ: Rs. ${item.price}</div>
-        <label>تعداد (${safeText(item.unit)}):</label>
-        <input type="number" min="0" step="1" value="0" id="extra_${safeText(item.id)}" oninput="calculateTotal()">
-        <div class="item-info">بارکوڈ: ${safeText(barcodeForExtra(item.id))}</div>`;
-      box.appendChild(div);
-    });
-    calculateTotal();
-  }catch(error){console.error(error);box.innerHTML="<p style='color:red'>اضافی آئٹمز لوڈ نہیں ہو سکے۔</p>"}
-}
-
 function barcodeForFixed(id){return "JDM-FIX-"+id}
 function barcodeForExtra(id){return "JDM-EXTRA-"+id}
 
-function getBarcodeCatalog(){
-  const list=[];
-  fixedSizes.forEach(item=>{
-    list.push({code:barcodeForFixed(item.id),name:item.name,description:item.size,price:money(fixedRates[item.id]),unit:"عدد",inputId:"qty_"+item.id});
-  });
-  extraCatalog.forEach(item=>{
-    list.push({code:barcodeForExtra(item.id),name:item.name,description:item.size,price:money(item.price),unit:item.unit||"عدد",inputId:"extra_"+item.id});
-  });
-  return list;
-}
+async function loadFixedRates(){const box=document.getElementById("fixedItems");box.innerHTML="";
+for(const item of fixedSizes){let rate=0;try{const doc=await db.collection("shopperBagRates").doc(item.id).get();if(doc.exists){const data=doc.data();rate=money(data.price??data.rate??data.amount??0)}}catch(e){console.error(e)}
+fixedRates[item.id]=rate;const div=document.createElement("div");div.className="item";div.innerHTML=`<div class="item-title">${safeText(item.name)}</div><div class="item-info">سائز: ${safeText(item.size)}</div><div class="item-info">فی عدد ریٹ: Rs. ${rate}</div><label>تعداد:</label><input type="number" min="0" step="1" value="0" id="qty_${item.id}" oninput="calculateTotal()"><div class="item-info">بارکوڈ: ${safeText(barcodeForFixed(item.id))}</div>`;box.appendChild(div)}calculateTotal()}
+async function loadExtraItems(){const box=document.getElementById("extraItems");box.innerHTML="<p>اضافی آئٹمز لوڈ ہو رہے ہیں...</p>";try{const snapshot=await db.collection("shopperBagItems").get();extraCatalog=[];snapshot.forEach(doc=>{const data=doc.data();if(data.active===false)return;extraCatalog.push({id:doc.id,name:data.name||"اضافی آئٹم",size:data.size||data.description||"",price:money(data.price??data.rate??0),unit:data.unit||"عدد"})});extraCatalog.sort((a,b)=>a.name.localeCompare(b.name));box.innerHTML="";if(!extraCatalog.length){box.innerHTML="<p>فی الحال کوئی اضافی آئٹم موجود نہیں۔</p>";calculateTotal();return}extraCatalog.forEach(item=>{const div=document.createElement("div");div.className="item";div.innerHTML=`<div class="item-title">${safeText(item.name)}</div><div class="item-info">تفصیل / سائز: ${safeText(item.size||"درج نہیں")}</div><div class="item-info">فی ${safeText(item.unit)} ریٹ: Rs. ${item.price}</div><label>تعداد (${safeText(item.unit)}):</label><input type="number" min="0" step="1" value="0" id="extra_${safeText(item.id)}" oninput="calculateTotal()"><div class="item-info">بارکوڈ: ${safeText(barcodeForExtra(item.id))}</div>`;box.appendChild(div)});calculateTotal()}catch(e){console.error(e);box.innerHTML="<p style='color:red'>اضافی آئٹمز لوڈ نہیں ہو سکے۔</p>"}}
+function getBarcodeCatalog(){const list=[];fixedSizes.forEach(i=>list.push({code:barcodeForFixed(i.id),name:i.name,description:i.size,price:money(fixedRates[i.id]),unit:"عدد",inputId:"qty_"+i.id}));extraCatalog.forEach(i=>list.push({code:barcodeForExtra(i.id),name:i.name,description:i.size,price:money(i.price),unit:i.unit||"عدد",inputId:"extra_"+i.id}));return list}
+function getSelectedItems(){const items=[];fixedSizes.forEach(i=>{const qty=money(document.getElementById("qty_"+i.id)?.value),price=money(fixedRates[i.id]);if(qty>0)items.push({itemType:"fixed",sizeId:i.id,itemId:i.id,size:i.name+" ("+i.size+")",name:i.name,description:i.size,unit:"عدد",price,quantity:qty,subtotal:price*qty})});extraCatalog.forEach(i=>{const input=document.getElementById("extra_"+i.id);if(!input)return;const qty=money(input.value);if(qty>0)items.push({itemType:"extra",itemId:i.id,size:i.name,name:i.name,description:i.size,unit:i.unit,price:i.price,quantity:qty,subtotal:i.price*qty})});return items}
+function calculateTotal(){const items=getSelectedItems();const total=items.reduce((s,i)=>s+i.subtotal,0);document.getElementById("grandTotal").textContent=total;return total}
+function scanBarcode(){const input=document.getElementById("barcodeInput"),code=input.value.trim(),msg=document.getElementById("scanMessage");if(!code){msg.textContent="بارکوڈ درج کریں۔";msg.style.color="red";return}const product=getBarcodeCatalog().find(p=>p.code===code);if(!product){msg.textContent="یہ بارکوڈ آرڈر فارم کے آئٹمز میں موجود نہیں۔";msg.style.color="red";input.select();return}const qty=document.getElementById(product.inputId);if(!qty){msg.textContent="مقدار والا خانہ نہیں ملا۔";msg.style.color="red";return}qty.value=money(qty.value)+1;calculateTotal();msg.textContent="شامل ہو گئی: "+product.name+" | ریٹ: Rs. "+product.price;msg.style.color="green";input.value="";input.focus()}
+document.getElementById("barcodeInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();scanBarcode()}});
+async function startCameraScanner(){const msg=document.getElementById("scanMessage");if(typeof Html5Qrcode==="undefined"){msg.textContent="کیمرہ لائبریری لوڈ نہیں ہوئی۔";msg.style.color="red";return}try{await stopCameraScanner();cameraScanner=new Html5Qrcode("cameraScanner");await cameraScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:250,height:150},formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.QR_CODE]},decoded=>{const now=Date.now();if(decoded===lastCameraCode&&now-lastCameraTime<1800)return;lastCameraCode=decoded;lastCameraTime=now;document.getElementById("barcodeInput").value=decoded;scanBarcode()},()=>{});msg.textContent="کیمرہ فعال ہے۔";msg.style.color="green"}catch(e){console.error(e);msg.textContent="کیمرہ نہیں کھل سکا۔ HTTPS اور اجازت چیک کریں۔";msg.style.color="red"}}
+async function stopCameraScanner(){if(cameraScanner){try{if(cameraScanner.isScanning)await cameraScanner.stop()}catch(e){}try{await cameraScanner.clear()}catch(e){}cameraScanner=null}document.getElementById("cameraScanner").innerHTML=""}
+function printAllBarcodes(){if(typeof JsBarcode==="undefined"){alert("بارکوڈ لائبریری لوڈ نہیں ہوئی۔");return}const products=getBarcodeCatalog();if(!products.length){alert("کوئی پروڈکٹ نہیں۔");return}const w=window.open("","_blank");if(!w){alert("پاپ اپ کی اجازت دیں۔");return}let labels="";products.forEach(p=>{const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");JsBarcode(svg,p.code,{format:"CODE128",width:1.5,height:38,displayValue:true,fontSize:10,margin:2});labels+=`<div class="label"><b>${safeText(p.name)}</b><div>${safeText(p.description)}</div><div>Rs. ${p.price}</div>${svg.outerHTML}</div>`});w.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>Janjua Barcode Labels</title><style>@page{size:A4;margin:8mm}body{font-family:Arial;margin:0}.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.label{border:1px dashed #999;padding:3mm;text-align:center;height:37mm;overflow:hidden;break-inside:avoid}.label svg{max-width:100%;height:auto}</style></head><body><div class="labels">${labels}</div><script>window.onload=function(){setTimeout(function(){window.print()},600)};<\/script></body></html>`);w.document.close()}
 
-function getSelectedItems(){
-  const items=[];
-  fixedSizes.forEach(item=>{
-    const qty=money(document.getElementById("qty_"+item.id)?.value);
-    const price=money(fixedRates[item.id]);
-    if(qty>0){items.push({itemType:"fixed",sizeId:item.id,itemId:item.id,size:item.name+" ("+item.size+")",name:item.name,description:item.size,unit:"عدد",price:price,quantity:qty,subtotal:price*qty})}
-  });
-  extraCatalog.forEach(item=>{
-    const input=document.getElementById("extra_"+item.id);
-    if(!input)return;
-    const qty=money(input.value);
-    if(qty>0){items.push({itemType:"extra",itemId:item.id,size:item.name,name:item.name,description:item.size,unit:item.unit,price:item.price,quantity:qty,subtotal:item.price*qty})}
-  });
-  return items;
-}
-function calculateTotal(){
-  const items=getSelectedItems();
-  const total=items.reduce((sum,item)=>sum+item.subtotal,0);
-  document.getElementById("grandTotal").textContent=total;
-  return total;
-}
+function makeOrderId(){const n=new Date(),date=n.getFullYear()+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0"),time=String(n.getHours()).padStart(2,"0")+String(n.getMinutes()).padStart(2,"0")+String(n.getSeconds()).padStart(2,"0");return "JDM-"+date+"-"+time+"-"+Math.floor(1000+Math.random()*9000)}
+async function placeOrder(){const btn=document.getElementById("orderBtn"),name=document.getElementById("customerName").value.trim(),mobile=document.getElementById("mobile").value.trim(),address=document.getElementById("address").value.trim(),details=document.getElementById("details").value.trim();if(!name||!mobile||!address){alert("نام، موبائل اور مکمل پتہ درج کریں۔");return}const items=getSelectedItems();if(!items.length){alert("کم از کم ایک آئٹم منتخب کریں۔");return}const total=items.reduce((s,i)=>s+i.subtotal,0),orderId=makeOrderId();btn.disabled=true;btn.textContent="آرڈر جمع ہو رہا ہے...";try{const data={orderId,customerName:name,mobile,address,details,product:"Janjua Digital Mart Order",items,size:items.map(i=>i.size).join(", "),price:0,quantity:items.reduce((s,i)=>s+i.quantity,0),total,status:"Pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("orders").doc(orderId).set(data);currentOrder=data;showReceipt(data);document.getElementById("receipt").style.display="block";document.getElementById("receipt").scrollIntoView({behavior:"smooth"});alert("آرڈر کامیابی سے جمع ہو گیا۔")}catch(e){console.error(e);alert("آرڈر جمع نہیں ہو سکا۔ Firebase Rules یا انٹرنیٹ چیک کریں۔")}finally{btn.disabled=false;btn.textContent="آرڈر جمع کروائیں"}}
+function showReceipt(o){document.getElementById("rOrderId").textContent=o.orderId;document.getElementById("rName").textContent=o.customerName;document.getElementById("rMobile").textContent=o.mobile;document.getElementById("rAddress").textContent=o.address;document.getElementById("rTotal").textContent=o.total;const box=document.getElementById("receiptItems");box.innerHTML="";o.items.forEach(i=>{const row=document.createElement("div");row.className="receipt-row";const left=document.createElement("div");left.textContent=i.size+" | "+i.quantity+" "+(i.unit||"عدد");const right=document.createElement("div");right.textContent="Rs. "+i.subtotal;row.append(left,right);box.appendChild(row)})}
+function sendWhatsApp(){if(!currentOrder){alert("پہلے آرڈر جمع کروائیں۔");return}const o=currentOrder;let m="JANJUA DIGITAL MART\nآرڈر نمبر: "+o.orderId+"\nنام: "+o.customerName+"\nموبائل: "+o.mobile+"\nپتہ: "+o.address+"\n\nآرڈر کی تفصیل:\n";o.items.forEach((i,n)=>{m+=(n+1)+". "+i.size+"\nتعداد: "+i.quantity+" "+(i.unit||"عدد")+"\nریٹ: Rs. "+i.price+"\nرقم: Rs. "+i.subtotal+"\n\n"});m+="کل رقم: Rs. "+o.total+"\n";if(o.details)m+="اضافی ہدایات: "+o.details+"\n";m+="\nبراہ کرم میرے آرڈر کی تصدیق کریں۔";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(m),"_blank")}
 
-function scanBarcode(){
-  const input=document.getElementById("barcodeInput");
-  const code=input.value.trim();
-  const message=document.getElementById("scanMessage");
-  if(!code){message.textContent="بارکوڈ درج کریں۔";message.style.color="red";return}
-  const product=getBarcodeCatalog().find(item=>item.code===code);
-  if(!product){message.textContent="یہ بارکوڈ اس فارم کے آئٹمز میں موجود نہیں۔";message.style.color="red";input.select();return}
-  const qtyInput=document.getElementById(product.inputId);
-  if(!qtyInput){message.textContent="پروڈکٹ کی مقدار والا خانہ نہیں ملا۔";message.style.color="red";return}
-  qtyInput.value=money(qtyInput.value)+1;
-  calculateTotal();
-  message.textContent="شامل ہو گئی: "+product.name+" | ریٹ: Rs. "+product.price;
-  message.style.color="green";
-  input.value="";
-  input.focus();
-}
-document.getElementById("barcodeInput").addEventListener("keydown",function(e){
-  if(e.key==="Enter"){e.preventDefault();scanBarcode()}
-});
-
-async function startCameraScanner(){
-  const message=document.getElementById("scanMessage");
-  if(typeof Html5Qrcode==="undefined"){message.textContent="کیمرہ لائبریری لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔";message.style.color="red";return}
-  try{
-    await stopCameraScanner();
-    cameraScanner=new Html5Qrcode("cameraScanner");
-    await cameraScanner.start(
-      {facingMode:"environment"},
-      {fps:10,qrbox:{width:250,height:150},formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.QR_CODE]},
-      async decodedText=>{
-        const now=Date.now();
-        if(decodedText===lastCameraCode && now-lastCameraTime<1800)return;
-        lastCameraCode=decodedText;lastCameraTime=now;
-        document.getElementById("barcodeInput").value=decodedText;
-        scanBarcode();
-      },
-      ()=>{}
-    );
-    message.textContent="کیمرہ فعال ہے۔ بارکوڈ کو کیمرے کے سامنے رکھیں۔";
-    message.style.color="green";
-  }catch(error){
-    console.error(error);
-    message.textContent="کیمرہ نہیں کھل سکا۔ HTTPS اور کیمرے کی اجازت چیک کریں۔";
-    message.style.color="red";
-  }
-}
-async function stopCameraScanner(){
-  if(cameraScanner){
-    try{if(cameraScanner.isScanning)await cameraScanner.stop()}catch(e){}
-    try{await cameraScanner.clear()}catch(e){}
-    cameraScanner=null;
-  }
-  document.getElementById("cameraScanner").innerHTML="";
-}
-
-function printAllBarcodes(){
-  if(typeof JsBarcode==="undefined"){alert("بارکوڈ لائبریری لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کریں۔");return}
-  const products=getBarcodeCatalog();
-  if(products.length===0){alert("پرنٹ کرنے کے لیے کوئی پروڈکٹ موجود نہیں۔");return}
-  const printWindow=window.open("","_blank");
-  if(!printWindow){alert("براہ کرم براؤزر میں پاپ اپ کی اجازت دیں۔");return}
-  let labels="";
-  products.forEach(product=>{
-    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    JsBarcode(svg,product.code,{format:"CODE128",width:1.5,height:38,displayValue:true,fontSize:10,margin:2});
-    labels+=`<div class="label"><b>${safeText(product.name)}</b><div>${safeText(product.description)}</div><div>Rs. ${product.price}</div>${svg.outerHTML}</div>`;
-  });
-  printWindow.document.write(`<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>Janjua Barcode Labels</title><style>
-    @page{size:A4;margin:8mm}body{font-family:Arial,sans-serif;margin:0}.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.label{border:1px dashed #999;padding:3mm;text-align:center;height:37mm;overflow:hidden;break-inside:avoid}.label svg{max-width:100%;height:auto}
-    </style></head><body><div class="labels">${labels}</div><script>window.onload=function(){setTimeout(function(){window.print()},600)};<\/script></body></html>`);
-  printWindow.document.close();
-}
-
-function makeOrderId(){
-  const now=new Date();
-  const date=now.getFullYear()+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
-  const time=String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0")+String(now.getSeconds()).padStart(2,"0");
-  return "JDM-"+date+"-"+time+"-"+Math.floor(1000+Math.random()*9000);
-}
-
-async function placeOrder(){
-  const btn=document.getElementById("orderBtn");
-  const name=document.getElementById("customerName").value.trim();
-  const mobile=document.getElementById("mobile").value.trim();
-  const address=document.getElementById("address").value.trim();
-  const details=document.getElementById("details").value.trim();
-  if(!name||!mobile||!address){alert("براہ کرم نام، موبائل نمبر اور مکمل پتہ درج کریں۔");return}
-  const items=getSelectedItems();
-  if(items.length===0){alert("براہ کرم کم از کم ایک آئٹم کی تعداد منتخب کریں۔");return}
-  const total=items.reduce((sum,item)=>sum+item.subtotal,0);
-  const orderId=makeOrderId();
-  btn.disabled=true;btn.textContent="آرڈر جمع ہو رہا ہے...";
-  try{
-    const orderData={orderId:orderId,customerName:name,mobile:mobile,address:address,details:details,product:"Janjua Digital Mart Order",items:items,size:items.map(i=>i.size).join(", "),price:0,quantity:items.reduce((sum,i)=>sum+i.quantity,0),total:total,status:"Pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-    await db.collection("orders").doc(orderId).set(orderData);
-    currentOrder=orderData;
-    showReceipt(orderData);
-    document.getElementById("receipt").style.display="block";
-    document.getElementById("receipt").scrollIntoView({behavior:"smooth"});
-    alert("آپ کا آرڈر کامیابی سے جمع ہو گیا ہے۔");
-  }catch(error){console.error(error);alert("آرڈر جمع نہیں ہو سکا۔ انٹرنیٹ یا Firebase Rules چیک کریں۔")}
-  finally{btn.disabled=false;btn.textContent="آرڈر جمع کروائیں"}
-}
-function showReceipt(order){
-  document.getElementById("rOrderId").textContent=order.orderId;
-  document.getElementById("rName").textContent=order.customerName;
-  document.getElementById("rMobile").textContent=order.mobile;
-  document.getElementById("rAddress").textContent=order.address;
-  document.getElementById("rTotal").textContent=order.total;
-  const box=document.getElementById("receiptItems");box.innerHTML="";
-  order.items.forEach(item=>{
-    const row=document.createElement("div");row.className="receipt-row";
-    const left=document.createElement("div");left.textContent=item.size+" | "+item.quantity+" "+(item.unit||"عدد");
-    const right=document.createElement("div");right.textContent="Rs. "+item.subtotal;
-    row.appendChild(left);row.appendChild(right);box.appendChild(row);
-  });
-}
-function sendWhatsApp(){
-  if(!currentOrder){alert("پہلے آرڈر جمع کروائیں۔");return}
-  const order=currentOrder;
-  let message="JANJUA DIGITAL MART\nآرڈر نمبر: "+order.orderId+"\nنام: "+order.customerName+"\nموبائل: "+order.mobile+"\nپتہ: "+order.address+"\n\nآرڈر کی تفصیل:\n";
-  order.items.forEach((item,index)=>{message+=(index+1)+". "+item.size+"\nتعداد: "+item.quantity+" "+(item.unit||"عدد")+"\nریٹ: Rs. "+item.price+"\nرقم: Rs. "+item.subtotal+"\n\n"});
-  message+="کل رقم: Rs. "+order.total+"\n";
-  if(order.details)message+="اضافی ہدایات: "+order.details+"\n";
-  message+="\nبراہ کرم میرے آرڈر کی تصدیق کریں۔";
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
-}
-
-loadFixedRates();
-loadExtraItems();
+/* STOCK MANAGEMENT */
+async function loadStock(){const box=document.getElementById("stockList");box.innerHTML="<p>اسٹاک لوڈ ہو رہا ہے...</p>";try{const snap=await db.collection("inventoryProducts").get();stockCatalog=[];snap.forEach(d=>stockCatalog.push({id:d.id,...d.data()}));stockCatalog.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));renderStockList()}catch(e){console.error(e);box.innerHTML="<p style='color:red'>اسٹاک لوڈ نہیں ہوا۔ Firestore rules اجازت چیک کریں۔</p>"}}
+function renderStockList(){const box=document.getElementById("stockList"),q=(document.getElementById("stockSearch").value||"").trim().toLowerCase();box.innerHTML="";let totalValue=0;const shown=stockCatalog.filter(p=>String(p.name||"").toLowerCase().includes(q)||String(p.barcode||"").toLowerCase().includes(q));shown.forEach(p=>{const qty=money(p.quantity),buy=money(p.buyPrice),sell=money(p.sellPrice),low=money(p.lowLimit);totalValue+=qty*buy;const div=document.createElement("div");div.className="item";div.innerHTML=`<div class="item-title">${safeText(p.name)}</div><div class="item-info">بارکوڈ: ${safeText(p.barcode||"درج نہیں")}</div><div class="item-info">موجودہ مقدار: <b>${qty}</b> | خرید: Rs. ${buy} | فروخت: Rs. ${sell}</div><div class="item-info">${qty<=low?'<span style="color:red;font-weight:bold">⚠ کم اسٹاک / حد '+low+'</span>':'اسٹاک مناسب ہے'} | موجودہ مالیت: Rs. ${qty*buy}</div><button type="button" class="danger" onclick="deleteStockProduct('${safeText(p.id)}')">یہ پروڈکٹ حذف کریں</button>`;box.appendChild(div)});if(!shown.length)box.innerHTML="<p>کوئی اسٹاک آئٹم نہیں ملا۔</p>";document.getElementById("stockValue").textContent=totalValue}
+async function addStockProduct(){const name=document.getElementById("stockName").value.trim(),barcode=document.getElementById("stockBarcode").value.trim(),buyPrice=money(document.getElementById("stockBuyPrice").value),sellPrice=money(document.getElementById("stockSellPrice").value),quantity=money(document.getElementById("stockOpeningQty").value),lowLimit=money(document.getElementById("stockLowLimit").value);if(!name){alert("پروڈکٹ کا نام درج کریں۔");return}if(barcode&&stockCatalog.some(p=>p.barcode===barcode)){alert("یہ بارکوڈ پہلے سے موجود ہے۔");return}try{const ref=await db.collection("inventoryProducts").add({name,barcode,buyPrice,sellPrice,quantity,lowLimit,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("stockTransactions").add({type:"opening",productId:ref.id,productName:name,quantity,buyPrice,totalCost:quantity*buyPrice,createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert("پروڈکٹ اسٹاک میں محفوظ ہوگئی۔");["stockName","stockBarcode","stockBuyPrice","stockSellPrice","stockOpeningQty","stockLowLimit"].forEach(id=>document.getElementById(id).value="");await loadStock()}catch(e){console.error(e);alert("محفوظ نہیں ہوا۔ Firestore rules چیک کریں۔")}}
+function findStockByBarcode(code){return stockCatalog.find(p=>String(p.barcode||"").trim()===String(code||"").trim())}
+async function addPurchaseStock(){const code=document.getElementById("purchaseBarcode").value.trim(),qty=money(document.getElementById("purchaseQty").value),costRaw=document.getElementById("purchaseCost").value,cost=costRaw===""?null:money(costRaw),p=findStockByBarcode(code);if(!p){alert("بارکوڈ والا پروڈکٹ اسٹاک لسٹ میں نہیں ملا۔ پہلے پروڈکٹ درج کریں۔");return}if(qty<1){alert("خریداری کی مقدار 1 یا زیادہ درج کریں۔");return}try{const newQty=money(p.quantity)+qty,actualCost=cost===null?money(p.buyPrice):cost;await db.collection("inventoryProducts").doc(p.id).update({quantity:newQty,buyPrice:actualCost,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("stockTransactions").add({type:"purchase",productId:p.id,productName:p.name,quantity:qty,buyPrice:actualCost,totalCost:qty*actualCost,createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById("purchaseBarcode").value="";document.getElementById("purchaseQty").value="";document.getElementById("purchaseCost").value="";alert("خریداری درج ہوگئی، اسٹاک بڑھ گیا۔");await loadStock()}catch(e){console.error(e);alert("خریداری محفوظ نہیں ہوئی۔")}}
+async function deductSaleStock(){const code=document.getElementById("saleBarcode").value.trim(),qty=money(document.getElementById("saleQty").value),p=findStockByBarcode(code);if(!p){alert("بارکوڈ والا پروڈکٹ نہیں ملا۔");return}if(qty<1){alert("فروخت کی مقدار درج کریں۔");return}if(money(p.quantity)<qty){alert("اسٹاک کم ہے۔ موجودہ مقدار: "+p.quantity);return}try{const newQty=money(p.quantity)-qty;await db.collection("inventoryProducts").doc(p.id).update({quantity:newQty,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("stockTransactions").add({type:"sale",productId:p.id,productName:p.name,quantity:qty,sellPrice:money(p.sellPrice),buyPrice:money(p.buyPrice),profit:qty*(money(p.sellPrice)-money(p.buyPrice)),createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById("saleBarcode").value="";document.getElementById("saleQty").value="";alert("فروخت درج ہوگئی، اسٹاک کم ہوگیا۔");await loadStock()}catch(e){console.error(e);alert("فروخت محفوظ نہیں ہوئی۔")}}
+async function deleteStockProduct(id){if(!confirm("کیا واقعی یہ پروڈکٹ حذف کرنا چاہتے ہیں؟"))return;try{await db.collection("inventoryProducts").doc(id).delete();await loadStock();alert("پروڈکٹ حذف ہوگئی۔")}catch(e){console.error(e);alert("حذف نہیں ہو سکی۔")}}
+["purchaseBarcode","saleBarcode","stockBarcode"].forEach(id=>document.getElementById(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(id==="purchaseBarcode")addPurchaseStock();else if(id==="saleBarcode")deductSaleStock();else document.getElementById("stockBuyPrice").focus()}}));
+loadFixedRates();loadExtraItems();loadStock();
 </script>
 </body>
 </html>
